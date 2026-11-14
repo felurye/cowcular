@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useConfirmTransfer, useMarkTransferPaid, useTransferList } from "@/hooks/use-transfers";
+import { fmtDate } from "@/lib/date-utils";
 import { useAuthStore } from "@/store/auth";
 
 type TransferStatus =
@@ -65,11 +66,6 @@ function fmtAmount(v: number | string, currency = "BRL") {
 function memberName(m: { user: { name: string } | null; external_name: string | null } | null) {
   if (!m) return "?";
   return m.user?.name ?? m.external_name ?? "Externo";
-}
-
-function fmtDate(d: string | null) {
-  if (!d) return "-";
-  return new Date(d).toLocaleDateString("pt-BR");
 }
 
 function MarkPaidModal({

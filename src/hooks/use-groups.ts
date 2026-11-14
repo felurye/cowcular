@@ -69,6 +69,34 @@ export function useCloseGroup(
   });
 }
 
+export function useReopenGroup(
+  opts?: Pick<UseMutationOptions<unknown, Error, { id: string }>, "onSuccess" | "onError">,
+) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) => jsonPost(`/api/groups/${id}/reopen`, {}),
+    onSuccess: async (...args) => {
+      await qc.invalidateQueries({ queryKey: groupKeys.all });
+      opts?.onSuccess?.(...args);
+    },
+    onError: opts?.onError,
+  });
+}
+
+export function useDeleteGroup(
+  opts?: Pick<UseMutationOptions<unknown, Error, { id: string }>, "onSuccess" | "onError">,
+) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) => apiFetch(`/api/groups/${id}`, { method: "DELETE" }),
+    onSuccess: async (...args) => {
+      await qc.invalidateQueries({ queryKey: groupKeys.all });
+      opts?.onSuccess?.(...args);
+    },
+    onError: opts?.onError,
+  });
+}
+
 export function useJoinGroup(
   opts?: Pick<
     UseMutationOptions<{ groupId: string }, Error, { code: string }>,

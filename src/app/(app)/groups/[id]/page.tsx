@@ -36,14 +36,18 @@ import {
 import {
   useAddExternalMember,
   useCloseGroup,
+  useDeleteGroup,
   useGroup,
   useInviteByEmail,
   useInviteByUsername,
   useRemoveMember,
+  useReopenGroup,
   useUpdateGroup,
   useUpdateMemberRole,
 } from "@/hooks/use-groups";
 import { useConfirmTransfer, useMarkTransferPaid, useTransferList } from "@/hooks/use-transfers";
+import { fmtDate, parseLocalDate } from "@/lib/date-utils";
+import { canDeleteGroup, canReopenGroup } from "@/lib/group-utils";
 import { useAuthStore } from "@/store/auth";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -203,11 +207,6 @@ const TRANSFER_STATUS_CONFIG: Record<TransferStatus, { label: string; color: str
 
 function fmtAmount(v: number | string, currency = "BRL") {
   return Number(v).toLocaleString("pt-BR", { style: "currency", currency });
-}
-
-function fmtDate(d: string | null) {
-  if (!d) return "-";
-  return new Date(d).toLocaleDateString("pt-BR");
 }
 
 function memberName(m: { user: { name: string } | null; external_name: string | null } | null) {
@@ -1304,7 +1303,7 @@ function AccountDetailModal({
 
   const isMonthOpen = (() => {
     if (!account.due_date) return true;
-    const d = new Date(account.due_date);
+    const d = parseLocalDate(account.due_date);
     const balance = group.balances.find(
       (b) => b.month === d.getMonth() + 1 && b.year === d.getFullYear(),
     );
@@ -1603,7 +1602,7 @@ function AccountsTab({ group, isReadOnly }: { group: Group; isReadOnly: boolean 
   const filtered =
     (accounts as Account[] | undefined)?.filter((a) => {
       if (a.due_date) {
-        const d = new Date(a.due_date);
+        const d = parseLocalDate(a.due_date);
         if (d.getMonth() + 1 !== filterMonth || d.getFullYear() !== filterYear) return false;
       }
       if (filterStatus && a.status !== filterStatus) return false;
@@ -3782,12 +3781,26 @@ export default function GroupPage() {
   const [showCloseConfirm, setShowCloseConfirm] = useState(false);
   const [closeError, setCloseError] = useState("");
   const [showEditGroup, setShowEditGroup] = useState(false);
+  const [showReopenConfirm, setShowReopenConfirm] = useState(false);
+  const [reopenError, setReopenError] = useState("");
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   const { data: group, isLoading, error, refetch: refetchGroup } = useGroup(params.id);
 
   const closeMutation = useCloseGroup({
     onSuccess: () => setShowCloseConfirm(false),
     onError: (e) => setCloseError(e.message),
+  });
+
+  const reopenMutation = useReopenGroup({
+    onSuccess: () => setShowReopenConfirm(false),
+    onError: (e) => setReopenError(e.message),
+  });
+
+  const deleteMutation = useDeleteGroup({
+    onSuccess: () => router.push("/dashboard"),
+    onError: (e) => setDeleteError(e.message),
   });
 
   if (isLoading) {
@@ -3837,6 +3850,8 @@ export default function GroupPage() {
   const myMember = g.members.find((m) => m.user_id === user?.id && !m.left_at);
   const isAdmin = myMember?.role === "ADMIN";
   const isReadOnly = g.status === "CLOSED";
+  const canReopen = canReopenGroup({ status: g.status });
+  const canDelete = canDeleteGroup({ status: g.status });
 
   const groupEmoji =
     g.type === "HOME" ? GROUP_EMOJI.HOME : (GROUP_EMOJI[g.event_type ?? "GENERAL"] ?? "📋");
@@ -3914,6 +3929,114 @@ export default function GroupPage() {
                 }}
               >
                 {closeMutation.isPending ? "Encerrando..." : "Encerrar grupo"}
+              </button>
+            </div>
+          </ModalCard>
+        </ModalBackdrop>
+      )}
+      {showReopenConfirm && (
+        <ModalBackdrop onClose={() => setShowReopenConfirm(false)}>
+          <ModalCard
+            title="Reabrir grupo"
+            onClose={() => setShowReopenConfirm(false)}
+            maxWidth={400}
+          >
+            {reopenError && <ErrorBanner msg={reopenError} />}
+            <p style={{ fontSize: 14.5, color: "var(--ink-soft)", marginTop: 0 }}>
+              Tem certeza que deseja reabrir <strong>{g.name}</strong>? O grupo volta a ficar
+              editável.
+            </p>
+            <div style={{ display: "flex", gap: 10 }}>
+              <button
+                type="button"
+                onClick={() => setShowReopenConfirm(false)}
+                style={{
+                  flex: 1,
+                  background: "transparent",
+                  border: "1.5px solid var(--line-strong)",
+                  color: "var(--ink)",
+                  fontFamily: "var(--font-body)",
+                  fontWeight: 650,
+                  fontSize: 14,
+                  borderRadius: 11,
+                  padding: "10px 16px",
+                  cursor: "pointer",
+                }}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={reopenMutation.isPending}
+                onClick={() => reopenMutation.mutate({ id: g.id })}
+                style={{
+                  flex: 1,
+                  background: reopenMutation.isPending ? "rgba(63,167,160,.5)" : "var(--teal-deep)",
+                  color: "#fff",
+                  fontFamily: "var(--font-body)",
+                  fontWeight: 680,
+                  fontSize: 14,
+                  border: "none",
+                  borderRadius: 11,
+                  padding: "10px 16px",
+                  cursor: reopenMutation.isPending ? "not-allowed" : "pointer",
+                }}
+              >
+                {reopenMutation.isPending ? "Reabrindo..." : "Reabrir grupo"}
+              </button>
+            </div>
+          </ModalCard>
+        </ModalBackdrop>
+      )}
+      {showDeleteConfirm && (
+        <ModalBackdrop onClose={() => setShowDeleteConfirm(false)}>
+          <ModalCard
+            title="Excluir grupo"
+            onClose={() => setShowDeleteConfirm(false)}
+            maxWidth={400}
+          >
+            {deleteError && <ErrorBanner msg={deleteError} />}
+            <p style={{ fontSize: 14.5, color: "var(--ink-soft)", marginTop: 0 }}>
+              Tem certeza que deseja excluir <strong>{g.name}</strong>? O grupo deixará de aparecer
+              para os membros. Essa ação não pode ser desfeita por eles.
+            </p>
+            <div style={{ display: "flex", gap: 10 }}>
+              <button
+                type="button"
+                onClick={() => setShowDeleteConfirm(false)}
+                style={{
+                  flex: 1,
+                  background: "transparent",
+                  border: "1.5px solid var(--line-strong)",
+                  color: "var(--ink)",
+                  fontFamily: "var(--font-body)",
+                  fontWeight: 650,
+                  fontSize: 14,
+                  borderRadius: 11,
+                  padding: "10px 16px",
+                  cursor: "pointer",
+                }}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                disabled={deleteMutation.isPending}
+                onClick={() => deleteMutation.mutate({ id: g.id })}
+                style={{
+                  flex: 1,
+                  background: deleteMutation.isPending ? "rgba(194,96,63,.5)" : "var(--coral)",
+                  color: "#fff",
+                  fontFamily: "var(--font-body)",
+                  fontWeight: 680,
+                  fontSize: 14,
+                  border: "none",
+                  borderRadius: 11,
+                  padding: "10px 16px",
+                  cursor: deleteMutation.isPending ? "not-allowed" : "pointer",
+                }}
+              >
+                {deleteMutation.isPending ? "Excluindo..." : "Excluir grupo"}
               </button>
             </div>
           </ModalCard>
@@ -4023,6 +4146,50 @@ export default function GroupPage() {
                   }}
                 >
                   Encerrar grupo
+                </button>
+              )}
+            </div>
+          )}
+          {isAdmin && isReadOnly && (
+            <div style={{ display: "flex", gap: 8 }}>
+              {canReopen && (
+                <button
+                  type="button"
+                  onClick={() => setShowReopenConfirm(true)}
+                  style={{
+                    background: "transparent",
+                    color: "var(--teal-deep)",
+                    border: "1.5px solid rgba(63,167,160,.4)",
+                    borderRadius: 10,
+                    padding: "8px 15px",
+                    fontSize: 13,
+                    fontWeight: 650,
+                    cursor: "pointer",
+                    fontFamily: "var(--font-body)",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Reabrir grupo
+                </button>
+              )}
+              {canDelete && (
+                <button
+                  type="button"
+                  onClick={() => setShowDeleteConfirm(true)}
+                  style={{
+                    background: "transparent",
+                    color: "var(--coral)",
+                    border: "1.5px solid rgba(194,96,63,.4)",
+                    borderRadius: 10,
+                    padding: "8px 15px",
+                    fontSize: 13,
+                    fontWeight: 650,
+                    cursor: "pointer",
+                    fontFamily: "var(--font-body)",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Excluir grupo
                 </button>
               )}
             </div>

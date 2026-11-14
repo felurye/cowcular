@@ -5,6 +5,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useAccountList } from "@/hooks/use-accounts";
 import { useCreateGroup, useGroupList } from "@/hooks/use-groups";
 import { useTransferList } from "@/hooks/use-transfers";
+import { fmtDateShort } from "@/lib/date-utils";
 import { useAuthStore } from "@/store/auth";
 
 type EventType = "TRIP" | "BBQ" | "GIFT" | "FUNDRAISER" | "GENERAL";
@@ -98,12 +99,6 @@ function fmtAmount(v: number | string, currency = "BRL") {
 function memberName(m: { user: { name: string } | null; external_name: string | null } | null) {
   if (!m) return "?";
   return m.user?.name ?? m.external_name ?? "Externo";
-}
-
-function fmtDate(iso: string | null) {
-  if (!iso) return "";
-  const d = new Date(iso);
-  return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
 }
 
 function getGroupEmoji(type: GroupType, eventType: EventType | null) {
@@ -244,7 +239,7 @@ function GroupUpcomingWidget({ groupId, groupName }: { groupId: string; groupNam
             <span
               style={{ fontSize: 12, color: "var(--coral)", fontWeight: 650, whiteSpace: "nowrap" }}
             >
-              {fmtDate(a.due_date)}
+              {fmtDateShort(a.due_date)}
             </span>
           )}
           <span

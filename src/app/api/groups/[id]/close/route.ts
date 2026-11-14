@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { canCloseGroup } from "@/lib/group-utils";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -20,6 +21,16 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
 
   if (member?.role !== "ADMIN")
     return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
+
+  const { data: group } = await supabaseAdmin
+    .from("groups")
+    .select("status, deleted_at")
+    .eq("id", id)
+    .single();
+
+  if (!group) return NextResponse.json({ error: "Grupo não encontrado" }, { status: 404 });
+  if (!canCloseGroup(group))
+    return NextResponse.json({ error: "Grupo já está encerrado" }, { status: 400 });
 
   const { error } = await supabaseAdmin
     .from("groups")

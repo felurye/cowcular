@@ -21,7 +21,7 @@ export async function GET() {
   const { data, error } = await supabaseAdmin
     .from("group_members")
     .select(
-      "group:groups(id, name, type, event_type, code, status, closing_mode, default_split, created_at, members:group_members(id, user_id, role, left_at))",
+      "group:groups(id, name, type, event_type, code, status, closing_mode, default_split, created_at, deleted_at, members:group_members(id, user_id, role, left_at))",
     )
     .eq("user_id", user.id)
     .is("left_at", null);
@@ -31,7 +31,7 @@ export async function GET() {
   const groups = data
     .map((r) => r.group)
     .filter(Boolean)
-    .filter((g) => (g as unknown as { status: string }).status !== "CLOSED" || true);
+    .filter((g) => !(g as unknown as { deleted_at: string | null }).deleted_at);
 
   return NextResponse.json(groups);
 }

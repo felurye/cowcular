@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { generateCode } from "@/lib/group-utils";
+import { canCloseGroup, canDeleteGroup, canReopenGroup, generateCode } from "@/lib/group-utils";
 
 describe("generateCode", () => {
   it("gera código com 6 caracteres por padrão", () => {
@@ -37,5 +37,55 @@ describe("generateCode", () => {
     const code2 = generateCode();
     expect(code1).toBe(code2);
     vi.restoreAllMocks();
+  });
+});
+
+describe("canReopenGroup", () => {
+  it("permite reabrir um grupo encerrado e não excluído", () => {
+    expect(canReopenGroup({ status: "CLOSED", deleted_at: null })).toBe(true);
+  });
+
+  it("não permite reabrir um grupo ativo", () => {
+    expect(canReopenGroup({ status: "ACTIVE", deleted_at: null })).toBe(false);
+  });
+
+  it("não permite reabrir um grupo excluído", () => {
+    expect(canReopenGroup({ status: "CLOSED", deleted_at: "2026-01-01T00:00:00.000Z" })).toBe(
+      false,
+    );
+  });
+
+  it("trata deleted_at ausente como não excluído", () => {
+    expect(canReopenGroup({ status: "CLOSED" })).toBe(true);
+  });
+});
+
+describe("canCloseGroup", () => {
+  it("permite encerrar um grupo ativo e não excluído", () => {
+    expect(canCloseGroup({ status: "ACTIVE", deleted_at: null })).toBe(true);
+  });
+
+  it("não permite encerrar um grupo já encerrado", () => {
+    expect(canCloseGroup({ status: "CLOSED", deleted_at: null })).toBe(false);
+  });
+
+  it("não permite encerrar um grupo excluído", () => {
+    expect(canCloseGroup({ status: "ACTIVE", deleted_at: "2026-01-01T00:00:00.000Z" })).toBe(false);
+  });
+});
+
+describe("canDeleteGroup", () => {
+  it("permite excluir um grupo encerrado e não excluído", () => {
+    expect(canDeleteGroup({ status: "CLOSED", deleted_at: null })).toBe(true);
+  });
+
+  it("não permite excluir um grupo ativo", () => {
+    expect(canDeleteGroup({ status: "ACTIVE", deleted_at: null })).toBe(false);
+  });
+
+  it("não permite excluir um grupo já excluído", () => {
+    expect(canDeleteGroup({ status: "CLOSED", deleted_at: "2026-01-01T00:00:00.000Z" })).toBe(
+      false,
+    );
   });
 });
