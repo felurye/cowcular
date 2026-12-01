@@ -134,6 +134,7 @@ function MarkPaidModal({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Fechar"
             style={{
               background: "none",
               border: "none",
@@ -179,7 +180,6 @@ function MarkPaidModal({
                 color: "var(--ink)",
                 background: "var(--surface)",
                 width: "100%",
-                outline: "none",
               }}
             />
           </div>
@@ -356,7 +356,6 @@ export default function RepassesPage() {
               fontFamily: "var(--font-body)",
               color: "var(--ink)",
               background: "var(--surface)",
-              outline: "none",
               appearance: "none",
             }}
             value={filterStatus}

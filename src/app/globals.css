@@ -6,10 +6,10 @@
   --color-surface-alt: #F6F1E8;
   --color-surface-2: #EFE8DB;
   --color-line: #EBE3D6;
-  --color-line-strong: #DED3C0;
+  --color-line-strong: #998A6E;
   --color-ink: #2A241B;
   --color-ink-soft: #6F6757;
-  --color-ink-faint: #A79C89;
+  --color-ink-faint: #766E60;
   --color-amber: #E8A23D;
   --color-amber-deep: #C07F1E;
   --color-amber-soft: #F2CB86;
@@ -25,10 +25,10 @@
   --surface-alt: #F6F1E8;
   --surface-2: #EFE8DB;
   --line: #EBE3D6;
-  --line-strong: #DED3C0;
+  --line-strong: #998A6E;
   --ink: #2A241B;
   --ink-soft: #6F6757;
-  --ink-faint: #A79C89;
+  --ink-faint: #766E60;
   --amber: #E8A23D;
   --amber-deep: #C07F1E;
   --amber-soft: #F2CB86;
@@ -74,6 +74,11 @@ input,
 select,
 textarea {
   font-family: var(--font-body, "Hanken Grotesk", sans-serif);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber-deep);
+  outline-offset: 2px;
 }
 
 /* Prevent Tailwind preflight's height:auto from causing next/image aspect-ratio warnings */

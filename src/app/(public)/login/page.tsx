@@ -16,7 +16,6 @@ const inputStyle: React.CSSProperties = {
   color: "var(--ink)",
   background: "var(--surface)",
   width: "100%",
-  outline: "none",
   transition: "border-color .15s",
 };
 

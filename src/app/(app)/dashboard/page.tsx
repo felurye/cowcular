@@ -441,7 +441,6 @@ const selectStyle: React.CSSProperties = {
   color: "var(--ink)",
   background: "var(--surface)",
   width: "100%",
-  outline: "none",
   appearance: "none",
 };
 
@@ -454,7 +453,6 @@ const inputStyle: React.CSSProperties = {
   color: "var(--ink)",
   background: "var(--surface)",
   width: "100%",
-  outline: "none",
 };
 
 const labelStyle: React.CSSProperties = {

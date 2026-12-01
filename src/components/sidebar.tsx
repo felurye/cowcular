@@ -356,6 +356,7 @@ export function Sidebar() {
           type="button"
           onClick={handleLogout}
           title="Sair"
+          aria-label="Sair"
           style={{
             background: "none",
             border: "none",

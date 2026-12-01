@@ -253,7 +253,6 @@ const inputStyle: React.CSSProperties = {
   color: "var(--ink)",
   background: "var(--surface)",
   width: "100%",
-  outline: "none",
 };
 
 const selectStyle: React.CSSProperties = { ...inputStyle, appearance: "none" };
@@ -337,6 +336,7 @@ function ModalCard({
         <button
           type="button"
           onClick={onClose}
+          aria-label="Fechar"
           style={{
             background: "none",
             border: "none",
@@ -2759,6 +2759,7 @@ function MembersTab({
                       padding: 4,
                     }}
                     title="Remover membro"
+                    aria-label="Remover membro"
                   >
                     ×
                   </button>
@@ -2897,6 +2898,7 @@ function CategoryBudgetsSection({
                           <button
                             type="button"
                             title="Editar limite"
+                            aria-label="Editar limite"
                             onClick={() => {
                               setEditingCatId(cat.categoryId);
                               setEditLimit(String(budget.limit_amount));
@@ -2915,6 +2917,7 @@ function CategoryBudgetsSection({
                           <button
                             type="button"
                             title="Remover limite"
+                            aria-label="Remover limite"
                             disabled={deleteBudget.isPending}
                             onClick={() => deleteBudget.mutate({ id: budget.id })}
                             style={{
@@ -3107,6 +3110,7 @@ function CustomCategoriesSection({ groupId }: { groupId: string }) {
               disabled={deleteCategory.isPending}
               onClick={() => deleteCategory.mutate({ id: cat.id })}
               title="Arquivar categoria"
+              aria-label="Arquivar categoria"
               style={{
                 background: "transparent",
                 border: "none",

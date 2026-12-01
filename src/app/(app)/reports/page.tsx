@@ -211,7 +211,6 @@ export default function ReportsPage() {
     fontFamily: "var(--font-body)",
     color: "var(--ink)",
     background: "var(--surface)",
-    outline: "none",
     appearance: "none",
   };
 
