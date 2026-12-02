@@ -14,7 +14,7 @@ import {
   IconLock,
   type IconProps,
   IconUndo,
-  IconWave,
+  IconUserPlus,
 } from "@/components/icons";
 import {
   useMarkAllNotificationsRead,
@@ -39,7 +39,7 @@ const NOTIFICATION_CONFIG: Record<
   }
 > = {
   GROUP_INVITE: {
-    icon: IconWave,
+    icon: IconUserPlus,
     label: (p) => `Você foi convidado para ${p.groupName ?? "um grupo"}`,
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
