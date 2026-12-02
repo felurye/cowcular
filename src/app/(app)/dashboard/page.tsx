@@ -498,6 +498,7 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
       }}
     >
       <div
+        id="modal-create-group"
         style={{
           background: "var(--surface)",
           border: "1px solid var(--line)",

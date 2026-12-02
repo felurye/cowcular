@@ -104,6 +104,7 @@ function MarkPaidModal({
       {/* biome-ignore lint/a11y/noStaticElementInteractions: stop propagation */}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: stop propagation */}
       <div
+        id="modal-repasses-mark-paid"
         onClick={(e) => e.stopPropagation()}
         style={{
           background: "var(--surface)",

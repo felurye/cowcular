@@ -294,17 +294,24 @@ function ModalBackdrop({ onClose, children }: { onClose: () => void; children: R
     >
       {/* biome-ignore lint/a11y/noStaticElementInteractions: stop propagation */}
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: handled by Escape key */}
-      <div onClick={(e) => e.stopPropagation()}>{children}</div>
+      <div
+        style={{ width: "100%", display: "flex", justifyContent: "center" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {children}
+      </div>
     </div>
   );
 }
 
 function ModalCard({
+  id,
   title,
   onClose,
   children,
   maxWidth = "clamp(560px, 38vw, 720px)",
 }: {
+  id?: string;
   title: string;
   onClose: () => void;
   children: React.ReactNode;
@@ -312,6 +319,7 @@ function ModalCard({
 }) {
   return (
     <div
+      id={id}
       style={{
         background: "var(--surface)",
         border: "1px solid var(--line)",
@@ -615,7 +623,12 @@ function CreateAccountModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Nova conta" onClose={onClose} maxWidth="clamp(580px, 38vw, 740px)">
+      <ModalCard
+        id="modal-new-account"
+        title="Nova conta"
+        onClose={onClose}
+        maxWidth="clamp(580px, 38vw, 740px)"
+      >
         {error && <ErrorBanner msg={error} />}
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div
@@ -1017,7 +1030,12 @@ function EditAccountModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Editar conta" onClose={onClose} maxWidth="clamp(580px, 38vw, 740px)">
+      <ModalCard
+        id="modal-edit-account"
+        title="Editar conta"
+        onClose={onClose}
+        maxWidth="clamp(580px, 38vw, 740px)"
+      >
         {error && <ErrorBanner msg={error} />}
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div
@@ -1397,7 +1415,7 @@ function AccountDetailModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title={account.title} onClose={onClose}>
+      <ModalCard id="modal-account-details" title={account.title} onClose={onClose}>
         {error && <ErrorBanner msg={error} />}
         {confirmDelete && (
           <div
@@ -1872,6 +1890,7 @@ function MarkTransferPaidModal({
   return (
     <ModalBackdrop onClose={onClose}>
       <ModalCard
+        id="modal-mark-transfer-paid"
         title="Marcar repasse como pago"
         onClose={onClose}
         maxWidth="clamp(480px, 38vw, 640px)"
@@ -2266,7 +2285,12 @@ function InviteModal({ groupId, onClose }: { groupId: string; onClose: () => voi
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Convidar membro" onClose={onClose} maxWidth="clamp(480px, 38vw, 640px)">
+      <ModalCard
+        id="modal-invite-member"
+        title="Convidar membro"
+        onClose={onClose}
+        maxWidth="clamp(480px, 38vw, 640px)"
+      >
         {error && <ErrorBanner msg={error} />}
         {success ? (
           <div
@@ -2369,6 +2393,7 @@ function AddExternalModal({ groupId, onClose }: { groupId: string; onClose: () =
   return (
     <ModalBackdrop onClose={onClose}>
       <ModalCard
+        id="modal-add-external"
         title="Adicionar participante externo"
         onClose={onClose}
         maxWidth="clamp(480px, 38vw, 640px)"
@@ -2475,7 +2500,12 @@ function EditGroupModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Editar grupo" onClose={onClose} maxWidth="clamp(520px, 38vw, 680px)">
+      <ModalCard
+        id="modal-edit-group"
+        title="Editar grupo"
+        onClose={onClose}
+        maxWidth="clamp(520px, 38vw, 680px)"
+      >
         {error && <ErrorBanner msg={error} />}
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
@@ -3972,6 +4002,7 @@ export default function GroupPage() {
       {showCloseConfirm && (
         <ModalBackdrop onClose={() => setShowCloseConfirm(false)}>
           <ModalCard
+            id="modal-close-group"
             title="Encerrar grupo"
             onClose={() => setShowCloseConfirm(false)}
             maxWidth="clamp(480px, 38vw, 640px)"
@@ -4026,6 +4057,7 @@ export default function GroupPage() {
       {showReopenConfirm && (
         <ModalBackdrop onClose={() => setShowReopenConfirm(false)}>
           <ModalCard
+            id="modal-reopen-group"
             title="Reabrir grupo"
             onClose={() => setShowReopenConfirm(false)}
             maxWidth="clamp(480px, 38vw, 640px)"
@@ -4080,6 +4112,7 @@ export default function GroupPage() {
       {showDeleteConfirm && (
         <ModalBackdrop onClose={() => setShowDeleteConfirm(false)}>
           <ModalCard
+            id="modal-delete-group"
             title="Excluir grupo"
             onClose={() => setShowDeleteConfirm(false)}
             maxWidth="clamp(480px, 38vw, 640px)"
