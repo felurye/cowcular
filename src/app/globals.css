@@ -35,6 +35,10 @@
   --teal: #3FA7A0;
   --teal-deep: #2E8079;
   --coral: #C2603F;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 *,
@@ -68,6 +72,18 @@ h3 {
 button {
   font-family: var(--font-body, "Hanken Grotesk", sans-serif);
   cursor: pointer;
+  transition:
+    transform 120ms var(--ease-out),
+    filter 120ms var(--ease-out);
+}
+
+button:not(:disabled):hover {
+  filter: brightness(0.96);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+  filter: brightness(0.92);
 }
 
 input,
@@ -141,4 +157,27 @@ img[data-nimg="1"] {
 }
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Loading indicators keep signalling progress even with motion reduced */
+  [style*="pulse"] {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  button:not(:disabled):active {
+    transform: none;
+  }
 }

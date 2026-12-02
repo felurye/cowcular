@@ -167,6 +167,7 @@ export default function LoginPage() {
             <input
               id="identifier"
               type="text"
+              autoComplete="username"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
               placeholder="joao ou joao@exemplo.com"
@@ -182,6 +183,7 @@ export default function LoginPage() {
             <input
               id="password"
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
