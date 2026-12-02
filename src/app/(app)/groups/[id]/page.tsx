@@ -4,6 +4,22 @@ import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { CurrencyInput } from "@/components/currency-input";
 import {
+  IconArrowDown,
+  IconArrowLeftRight,
+  IconArrowRight,
+  IconArrowUp,
+  IconBanknote,
+  IconBarChart,
+  IconCheck,
+  IconCheckCircle,
+  IconClipboard,
+  IconPencil,
+  IconSearch,
+  IconTrash,
+  IconUndo,
+  IconWallet,
+} from "@/components/icons";
+import {
   useAccountList,
   useCreateAccount,
   useDeferAccount,
@@ -33,6 +49,7 @@ import {
   useDeleteCategoryBudget,
   useUpdateCategoryBudget,
 } from "@/hooks/use-category-budgets";
+import { useEscapeKey } from "@/hooks/use-escape-key";
 import {
   useAddExternalMember,
   useCloseGroup,
@@ -47,6 +64,8 @@ import {
 } from "@/hooks/use-groups";
 import { useConfirmTransfer, useMarkTransferPaid, useTransferList } from "@/hooks/use-transfers";
 import { fmtDate, parseLocalDate } from "@/lib/date-utils";
+
+import { GroupTypeIcon } from "@/lib/group-icons";
 import { canDeleteGroup, canReopenGroup } from "@/lib/group-utils";
 import { useAuthStore } from "@/store/auth";
 
@@ -163,15 +182,6 @@ interface Balance {
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const GROUP_EMOJI: Record<string, string> = {
-  HOME: "🏠",
-  TRIP: "✈️",
-  BBQ: "🍖",
-  GIFT: "🎁",
-  FUNDRAISER: "💰",
-  GENERAL: "📋",
-};
-
 const MONTH_NAMES = [
   "Jan",
   "Fev",
@@ -264,6 +274,7 @@ const labelStyle: React.CSSProperties = {
 };
 
 function ModalBackdrop({ onClose, children }: { onClose: () => void; children: React.ReactNode }) {
+  useEscapeKey(onClose);
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: modal backdrop closes on click
     // biome-ignore lint/a11y/useKeyWithClickEvents: handled by Escape key in parent
@@ -633,9 +644,14 @@ function CreateAccountModal({
                   background: type === t ? "var(--surface)" : "transparent",
                   color: type === t ? "var(--ink)" : "var(--ink-soft)",
                   boxShadow: type === t ? "0 1px 3px rgba(40,30,10,.12)" : "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 7,
                 }}
               >
-                {t === "EXPENSE" ? "💸 Despesa" : "💰 Receita"}
+                {t === "EXPENSE" ? <IconBanknote size={15} /> : <IconWallet size={15} />}
+                {t === "EXPENSE" ? "Despesa" : "Receita"}
               </button>
             ))}
           </div>
@@ -1030,9 +1046,14 @@ function EditAccountModal({
                   background: type === t ? "var(--surface)" : "transparent",
                   color: type === t ? "var(--ink)" : "var(--ink-soft)",
                   boxShadow: type === t ? "0 1px 3px rgba(40,30,10,.12)" : "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 7,
                 }}
               >
-                {t === "EXPENSE" ? "💸 Despesa" : "💰 Receita"}
+                {t === "EXPENSE" ? <IconBanknote size={15} /> : <IconWallet size={15} />}
+                {t === "EXPENSE" ? "Despesa" : "Receita"}
               </button>
             ))}
           </div>
@@ -1757,7 +1778,9 @@ function AccountsTab({ group, isReadOnly }: { group: Group; isReadOnly: boolean 
         </div>
       ) : filtered.length === 0 ? (
         <div style={{ textAlign: "center", padding: "60px 20px", color: "var(--ink-faint)" }}>
-          <div style={{ fontSize: 36, marginBottom: 10 }}>📋</div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+            <IconClipboard size={36} />
+          </div>
           <p style={{ margin: 0 }}>Nenhuma conta neste período.</p>
         </div>
       ) : (
@@ -1938,7 +1961,9 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
   if (!list?.length) {
     return (
       <div style={{ textAlign: "center", padding: "60px 20px", color: "var(--ink-faint)" }}>
-        <div style={{ fontSize: 36, marginBottom: 10 }}>⇄</div>
+        <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+          <IconArrowLeftRight size={36} />
+        </div>
         <p style={{ margin: 0 }}>Nenhum repasse neste grupo.</p>
       </div>
     );
@@ -1986,9 +2011,14 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                 background: filterDir === d ? "var(--surface)" : "transparent",
                 color: filterDir === d ? "var(--ink)" : "var(--ink-soft)",
                 boxShadow: filterDir === d ? "0 1px 3px rgba(40,30,10,.1)" : "none",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 5,
               }}
             >
-              {d === "all" ? "Todos" : d === "sent" ? "↑ Enviados" : "↓ Recebidos"}
+              {d === "sent" && <IconArrowUp size={13} />}
+              {d === "received" && <IconArrowDown size={13} />}
+              {d === "all" ? "Todos" : d === "sent" ? "Enviados" : "Recebidos"}
             </button>
           ))}
         </div>
@@ -2037,7 +2067,9 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
       {error && <ErrorBanner msg={error} />}
       {filtered.length === 0 && (
         <div style={{ textAlign: "center", padding: "60px 20px", color: "var(--ink-faint)" }}>
-          <div style={{ fontSize: 36, marginBottom: 10 }}>🔍</div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+            <IconSearch size={36} />
+          </div>
           <p style={{ margin: 0 }}>Nenhum repasse com os filtros aplicados.</p>
         </div>
       )}
@@ -2066,12 +2098,12 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                 borderRadius: "50%",
                 display: "grid",
                 placeItems: "center",
-                fontSize: 16,
+                color: isSent ? "var(--coral)" : "var(--teal-deep)",
                 background: isSent ? "rgba(194,96,63,.1)" : "rgba(63,167,160,.1)",
                 flexShrink: 0,
               }}
             >
-              {isSent ? "↑" : "↓"}
+              {isSent ? <IconArrowUp size={16} /> : <IconArrowDown size={16} />}
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 650, fontSize: 14, color: "var(--ink)" }}>
@@ -2756,7 +2788,11 @@ function MembersTab({
                       cursor: "pointer",
                       color: "var(--ink-faint)",
                       fontSize: 14,
-                      padding: 4,
+                      minWidth: 24,
+                      minHeight: 24,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                     title="Remover membro"
                     aria-label="Remover membro"
@@ -2908,11 +2944,14 @@ function CategoryBudgetsSection({
                               border: "none",
                               cursor: "pointer",
                               color: "var(--ink-faint)",
-                              fontSize: 13,
-                              padding: "2px 4px",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              minWidth: 24,
+                              minHeight: 24,
                             }}
                           >
-                            ✏️
+                            <IconPencil size={13} />
                           </button>
                           <button
                             type="button"
@@ -2925,11 +2964,14 @@ function CategoryBudgetsSection({
                               border: "none",
                               cursor: "pointer",
                               color: "var(--ink-faint)",
-                              fontSize: 13,
-                              padding: "2px 4px",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              minWidth: 24,
+                              minHeight: 24,
                             }}
                           >
-                            🗑️
+                            <IconTrash size={13} />
                           </button>
                         </>
                       ) : (
@@ -2945,7 +2987,8 @@ function CategoryBudgetsSection({
                             cursor: "pointer",
                             color: "var(--ink-faint)",
                             fontSize: 12,
-                            padding: "2px 4px",
+                            padding: "4px",
+                            minHeight: 24,
                             fontFamily: "var(--font-body)",
                           }}
                         >
@@ -2968,10 +3011,12 @@ function CategoryBudgetsSection({
                   <div
                     style={{
                       height: "100%",
-                      width: `${pct}%`,
+                      width: "100%",
                       background: barColor,
                       borderRadius: 3,
-                      transition: "width 0.3s",
+                      transform: `scaleX(${pct / 100})`,
+                      transformOrigin: "left",
+                      transition: "transform 0.3s var(--ease-out)",
                     }}
                   />
                 </div>
@@ -3116,11 +3161,14 @@ function CustomCategoriesSection({ groupId }: { groupId: string }) {
                 border: "none",
                 cursor: "pointer",
                 color: "var(--ink-faint)",
-                fontSize: 14,
-                padding: "2px 6px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                minWidth: 24,
+                minHeight: 24,
               }}
             >
-              🗑️
+              <IconTrash size={14} />
             </button>
           </div>
         ))}
@@ -3291,7 +3339,9 @@ function PreviewTab({ group }: { group: Group }) {
                 borderRadius: 14,
               }}
             >
-              <div style={{ fontSize: 32, marginBottom: 8 }}>✅</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: 8 }}>
+                <IconCheckCircle size={32} style={{ color: "var(--teal-deep)" }} />
+              </div>
               <p style={{ margin: 0, fontSize: 14 }}>Nenhum repasse necessário neste período.</p>
             </div>
           )}
@@ -3324,9 +3374,24 @@ function PreviewTab({ group }: { group: Group }) {
                       borderRadius: 13,
                     }}
                   >
-                    <div style={{ fontSize: 14, color: "var(--ink)" }}>
+                    <div
+                      style={{
+                        fontSize: 14,
+                        color: "var(--ink)",
+                        display: "flex",
+                        alignItems: "center",
+                      }}
+                    >
                       <span style={{ fontWeight: 650 }}>{t.fromName}</span>
-                      <span style={{ color: "var(--ink-faint)", margin: "0 8px" }}>→</span>
+                      <span
+                        style={{
+                          color: "var(--ink-faint)",
+                          margin: "0 8px",
+                          display: "flex",
+                        }}
+                      >
+                        <IconArrowRight size={13} />
+                      </span>
                       <span style={{ fontWeight: 650 }}>{t.toName}</span>
                     </div>
                     <div style={{ fontWeight: 700, fontSize: 15, color: "var(--ink)" }}>
@@ -3355,9 +3420,13 @@ function PreviewTab({ group }: { group: Group }) {
                       fontWeight: 650,
                       cursor: "pointer",
                       fontFamily: "var(--font-body)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 7,
                     }}
                   >
-                    ✓ Abater repasses {periodLabel}
+                    <IconCheck size={15} /> Abater repasses {periodLabel}
                   </button>
                 ) : (
                   <div
@@ -3468,9 +3537,12 @@ function PreviewTab({ group }: { group: Group }) {
                         background: "rgba(46,128,121,.12)",
                         color: "var(--teal-deep)",
                         whiteSpace: "nowrap",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 4,
                       }}
                     >
-                      ✓ Pago
+                      <IconCheck size={11} /> Pago
                     </span>
                   </div>
                 ))}
@@ -3507,9 +3579,12 @@ function PreviewTab({ group }: { group: Group }) {
                       fontWeight: 650,
                       cursor: "pointer",
                       fontFamily: "var(--font-body)",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
                     }}
                   >
-                    ↩ Reverter abatimento
+                    <IconUndo size={14} /> Reverter abatimento
                   </button>
                 ) : (
                   <div
@@ -3716,7 +3791,9 @@ function BalanceTab({ group, isAdmin }: { group: Group; isAdmin: boolean }) {
 
       {!balances?.length ? (
         <div style={{ textAlign: "center", padding: "60px 20px", color: "var(--ink-faint)" }}>
-          <div style={{ fontSize: 36, marginBottom: 10 }}>📊</div>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 10 }}>
+            <IconBarChart size={36} />
+          </div>
           <p style={{ margin: 0 }}>Nenhum balanço registrado.</p>
         </div>
       ) : (
@@ -3827,7 +3904,9 @@ export default function GroupPage() {
   if (error || !group) {
     return (
       <div style={{ padding: "60px 32px", textAlign: "center", color: "var(--ink-faint)" }}>
-        <div style={{ fontSize: 48 }}>🔍</div>
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <IconSearch size={48} />
+        </div>
         <p>Grupo não encontrado.</p>
         <button
           type="button"
@@ -3857,8 +3936,6 @@ export default function GroupPage() {
   const canReopen = canReopenGroup({ status: g.status });
   const canDelete = canDeleteGroup({ status: g.status });
 
-  const groupEmoji =
-    g.type === "HOME" ? GROUP_EMOJI.HOME : (GROUP_EMOJI[g.event_type ?? "GENERAL"] ?? "📋");
   const memberTabLabel = g.type === "HOME" ? "Membros" : "Participantes";
 
   const tabs: { id: Tab; label: string }[] = [
@@ -4059,7 +4136,9 @@ export default function GroupPage() {
             borderBottom: "1px solid var(--line)",
           }}
         >
-          <span style={{ fontSize: 28 }}>{groupEmoji}</span>
+          <span style={{ color: "var(--amber-deep)", display: "flex" }}>
+            <GroupTypeIcon type={g.type} eventType={g.event_type} size={28} />
+          </span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <h1
@@ -4109,11 +4188,12 @@ export default function GroupPage() {
                 gap: 5,
               }}
             >
-              {g.code} {copied ? "✓ copiado" : "📋"}
+              {g.code} {copied ? <IconCheck size={12} /> : <IconClipboard size={12} />}
+              {copied ? " copiado" : ""}
             </button>
           </div>
           {isAdmin && !isReadOnly && (
-            <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <button
                 type="button"
                 onClick={() => setShowEditGroup(true)}
@@ -4133,29 +4213,39 @@ export default function GroupPage() {
                 Editar
               </button>
               {g.type === "EVENT" && (
-                <button
-                  type="button"
-                  onClick={() => setShowCloseConfirm(true)}
-                  style={{
-                    background: "transparent",
-                    color: "var(--coral)",
-                    border: "1.5px solid rgba(194,96,63,.4)",
-                    borderRadius: 10,
-                    padding: "8px 15px",
-                    fontSize: 13,
-                    fontWeight: 650,
-                    cursor: "pointer",
-                    fontFamily: "var(--font-body)",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  Encerrar grupo
-                </button>
+                <>
+                  <span
+                    style={{
+                      width: 1,
+                      height: 22,
+                      background: "var(--line-strong)",
+                      margin: "0 8px",
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowCloseConfirm(true)}
+                    style={{
+                      background: "transparent",
+                      color: "var(--coral)",
+                      border: "1.5px solid rgba(194,96,63,.4)",
+                      borderRadius: 10,
+                      padding: "8px 15px",
+                      fontSize: 13,
+                      fontWeight: 650,
+                      cursor: "pointer",
+                      fontFamily: "var(--font-body)",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    Encerrar grupo
+                  </button>
+                </>
               )}
             </div>
           )}
           {isAdmin && isReadOnly && (
-            <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               {canReopen && (
                 <button
                   type="button"
@@ -4177,24 +4267,36 @@ export default function GroupPage() {
                 </button>
               )}
               {canDelete && (
-                <button
-                  type="button"
-                  onClick={() => setShowDeleteConfirm(true)}
-                  style={{
-                    background: "transparent",
-                    color: "var(--coral)",
-                    border: "1.5px solid rgba(194,96,63,.4)",
-                    borderRadius: 10,
-                    padding: "8px 15px",
-                    fontSize: 13,
-                    fontWeight: 650,
-                    cursor: "pointer",
-                    fontFamily: "var(--font-body)",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  Excluir grupo
-                </button>
+                <>
+                  {canReopen && (
+                    <span
+                      style={{
+                        width: 1,
+                        height: 22,
+                        background: "var(--line-strong)",
+                        margin: "0 8px",
+                      }}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setShowDeleteConfirm(true)}
+                    style={{
+                      background: "transparent",
+                      color: "var(--coral)",
+                      border: "1.5px solid rgba(194,96,63,.4)",
+                      borderRadius: 10,
+                      padding: "8px 15px",
+                      fontSize: 13,
+                      fontWeight: 650,
+                      cursor: "pointer",
+                      fontFamily: "var(--font-body)",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    Excluir grupo
+                  </button>
+                </>
               )}
             </div>
           )}

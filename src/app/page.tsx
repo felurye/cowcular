@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { IconBarChart, IconPlane, IconScale } from "@/components/icons";
+import { GroupTypeIcon } from "@/lib/group-icons";
 
 export default function Home() {
   return (
@@ -108,10 +110,10 @@ export default function Home() {
         }}
       >
         {[
-          { icon: "🏠", text: "Grupos domésticos" },
-          { icon: "✈️", text: "Despesas de viagem" },
-          { icon: "⚖️", text: "Divisão inteligente" },
-          { icon: "📊", text: "Relatórios mensais" },
+          { icon: <GroupTypeIcon type="HOME" size={16} />, text: "Grupos domésticos" },
+          { icon: <IconPlane size={16} />, text: "Despesas de viagem" },
+          { icon: <IconScale size={16} />, text: "Divisão inteligente" },
+          { icon: <IconBarChart size={16} />, text: "Relatórios mensais" },
         ].map(({ icon, text }) => (
           <div
             key={text}
@@ -128,7 +130,7 @@ export default function Home() {
               fontWeight: 550,
             }}
           >
-            <span>{icon}</span>
+            {icon}
             <span>{text}</span>
           </div>
         ))}

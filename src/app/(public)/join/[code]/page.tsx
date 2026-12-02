@@ -3,17 +3,10 @@
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
+import { IconSearch } from "@/components/icons";
 import { useFindGroupByCode, useJoinGroup } from "@/hooks/use-groups";
+import { GroupTypeIcon } from "@/lib/group-icons";
 import { useAuthStore } from "@/store/auth";
-
-const GROUP_EMOJI: Record<string, string> = {
-  HOME: "🏠",
-  TRIP: "✈️",
-  BBQ: "🍖",
-  GIFT: "🎁",
-  FUNDRAISER: "💰",
-  GENERAL: "📋",
-};
 
 const EVENT_LABEL: Record<string, string> = {
   TRIP: "Viagem",
@@ -67,7 +60,7 @@ export default function JoinPage() {
             boxShadow: "0 2px 12px -4px rgba(40,30,10,.08)",
           }}
         >
-          <span style={{ fontSize: 48 }}>🔍</span>
+          <IconSearch size={48} style={{ color: "var(--ink-faint)" }} />
           <h2
             style={{
               fontFamily: "var(--font-display)",
@@ -100,8 +93,6 @@ export default function JoinPage() {
     );
   }
 
-  const emoji =
-    group.type === "HOME" ? GROUP_EMOJI.HOME : (GROUP_EMOJI[group.event_type ?? "GENERAL"] ?? "📋");
   const typeLabel =
     group.type === "HOME" ? "Lar" : (EVENT_LABEL[group.event_type ?? "GENERAL"] ?? "Grupo avulso");
 
@@ -148,7 +139,16 @@ export default function JoinPage() {
         }}
       >
         <div style={{ textAlign: "center", marginBottom: 24 }}>
-          <div style={{ fontSize: 52, marginBottom: 10 }}>{emoji}</div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginBottom: 10,
+              color: "var(--amber-deep)",
+            }}
+          >
+            <GroupTypeIcon type={group.type} eventType={group.event_type} size={44} />
+          </div>
           <h1
             style={{
               fontFamily: "var(--font-display)",

@@ -1,11 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import {
+  IconArrowDown,
+  IconArrowRight,
+  IconArrowUp,
+  IconCalendar,
+  IconHome,
+  IconPartyPopper,
+  IconPause,
+  IconPlus,
+} from "@/components/icons";
 import { useAccountList } from "@/hooks/use-accounts";
+import { useEscapeKey } from "@/hooks/use-escape-key";
 import { useCreateGroup, useGroupList } from "@/hooks/use-groups";
 import { useTransferList } from "@/hooks/use-transfers";
 import { fmtDateShort } from "@/lib/date-utils";
+import { GroupTypeIcon } from "@/lib/group-icons";
 import { useAuthStore } from "@/store/auth";
 
 type EventType = "TRIP" | "BBQ" | "GIFT" | "FUNDRAISER" | "GENERAL";
@@ -75,15 +88,6 @@ const MONTH_NAMES = [
   "Dez",
 ];
 
-const GROUP_EMOJI: Record<string, string> = {
-  HOME: "🏠",
-  TRIP: "✈️",
-  BBQ: "🍖",
-  GIFT: "🎁",
-  FUNDRAISER: "💰",
-  GENERAL: "📋",
-};
-
 const EVENT_LABEL: Record<string, string> = {
   TRIP: "Viagem",
   BBQ: "Churrasco / Bar",
@@ -99,11 +103,6 @@ function fmtAmount(v: number | string, currency = "BRL") {
 function memberName(m: { user: { name: string } | null; external_name: string | null } | null) {
   if (!m) return "?";
   return m.user?.name ?? m.external_name ?? "Externo";
-}
-
-function getGroupEmoji(type: GroupType, eventType: EventType | null) {
-  if (type === "HOME") return GROUP_EMOJI.HOME;
-  return GROUP_EMOJI[eventType ?? "GENERAL"] ?? "📋";
 }
 
 function installmentLabel(a: DashAccount) {
@@ -206,7 +205,7 @@ function GroupUpcomingWidget({ groupId, groupName }: { groupId: string; groupNam
             marginBottom: 6,
           }}
         >
-          <span style={{ fontSize: 15 }}>📅</span>
+          <IconCalendar size={15} style={{ color: "var(--coral)" }} />
           <span
             style={{
               flex: 1,
@@ -288,7 +287,7 @@ function GroupDeferredWidget({ groupId, groupName }: { groupId: string; groupNam
             marginBottom: 6,
           }}
         >
-          <span style={{ fontSize: 15 }}>⏸</span>
+          <IconPause size={15} style={{ color: "var(--amber-deep)" }} />
           <span
             style={{
               flex: 1,
@@ -337,7 +336,6 @@ function GroupCard({ group }: { group: Group }) {
   const [hovered, setHovered] = useState(false);
   const subtitle =
     group.type === "HOME" ? "Lar" : (EVENT_LABEL[group.event_type ?? "GENERAL"] ?? "Grupo avulso");
-  const emoji = getGroupEmoji(group.type, group.event_type);
 
   return (
     <a
@@ -368,11 +366,11 @@ function GroupCard({ group }: { group: Group }) {
             background: "var(--surface-alt)",
             display: "grid",
             placeItems: "center",
-            fontSize: 24,
+            color: "var(--amber-deep)",
             flexShrink: 0,
           }}
         >
-          {emoji}
+          <GroupTypeIcon type={group.type} eventType={group.event_type} size={24} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div
@@ -462,6 +460,7 @@ const labelStyle: React.CSSProperties = {
 };
 
 function CreateGroupModal({ onClose }: { onClose: () => void }) {
+  useEscapeKey(onClose);
   const [groupType, setGroupType] = useState<GroupType>("HOME");
   const [name, setName] = useState("");
   const [eventType, setEventType] = useState<EventType>("GENERAL");
@@ -565,10 +564,15 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
                   background: groupType === t ? "var(--surface)" : "transparent",
                   color: groupType === t ? "var(--ink)" : "var(--ink-soft)",
                   boxShadow: groupType === t ? "0 1px 3px rgba(40,30,10,.12)" : "none",
-                  transition: "all .15s",
+                  transition: "background .15s, color .15s, box-shadow .15s",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 7,
                 }}
               >
-                {t === "HOME" ? "🏠 Lar" : "🎉 Grupo Avulso"}
+                {t === "HOME" ? <IconHome size={15} /> : <IconPartyPopper size={15} />}
+                {t === "HOME" ? "Lar" : "Grupo Avulso"}
               </button>
             ))}
           </div>
@@ -599,11 +603,11 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
                 onChange={(e) => setEventType(e.target.value as EventType)}
                 style={selectStyle}
               >
-                <option value="TRIP">✈️ Viagem</option>
-                <option value="BBQ">🍖 Churrasco / Bar</option>
-                <option value="GIFT">🎁 Presente Coletivo</option>
-                <option value="FUNDRAISER">💰 Vaquinha</option>
-                <option value="GENERAL">📋 Despesas Gerais</option>
+                <option value="TRIP">Viagem</option>
+                <option value="BBQ">Churrasco / Bar</option>
+                <option value="GIFT">Presente Coletivo</option>
+                <option value="FUNDRAISER">Vaquinha</option>
+                <option value="GENERAL">Despesas Gerais</option>
               </select>
             </div>
           )}
@@ -785,7 +789,7 @@ function DashboardContent() {
             boxShadow: "0 1px 0 rgba(120,80,10,.15)",
           }}
         >
-          ＋ Novo grupo
+          <IconPlus size={15} /> Novo grupo
         </button>
       </div>
 
@@ -845,12 +849,12 @@ function DashboardContent() {
                         borderRadius: "50%",
                         display: "grid",
                         placeItems: "center",
-                        fontSize: 14,
+                        color: isSent ? "var(--coral)" : "var(--amber-deep)",
                         background: isSent ? "rgba(194,96,63,.1)" : "rgba(232,162,61,.12)",
                         flexShrink: 0,
                       }}
                     >
-                      {isSent ? "↑" : "↓"}
+                      {isSent ? <IconArrowUp size={15} /> : <IconArrowDown size={15} />}
                     </span>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13.5, fontWeight: 650, color: "var(--ink)" }}>
@@ -880,16 +884,19 @@ function DashboardContent() {
               <a
                 href="/repasses"
                 style={{
-                  display: "block",
                   textAlign: "center",
                   marginTop: 8,
                   fontSize: 13,
                   color: "var(--amber-deep)",
                   fontWeight: 650,
                   textDecoration: "none",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 5,
                 }}
               >
-                Ver todos os repasses →
+                Ver todos os repasses <IconArrowRight size={13} />
               </a>
             )}
           </div>
@@ -945,7 +952,13 @@ function DashboardContent() {
                 gap: 12,
               }}
             >
-              <span style={{ fontSize: 52 }}>🐄</span>
+              <Image
+                src="/cow.png"
+                width={52}
+                height={52}
+                alt=""
+                style={{ objectFit: "contain" }}
+              />
               <p style={{ fontSize: 15, margin: 0, color: "var(--ink-soft)" }}>
                 Nenhum grupo ainda.
               </p>

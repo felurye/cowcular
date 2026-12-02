@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { IconPartyPopper } from "@/components/icons";
 import { getSupabase } from "@/lib/supabase";
 
 const inputStyle: React.CSSProperties = {
@@ -121,7 +122,16 @@ export default function RegisterPage() {
             boxShadow: "0 2px 12px -4px rgba(40,30,10,.08)",
           }}
         >
-          <div style={{ fontSize: 40, marginBottom: 12 }}>🎉</div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginBottom: 12,
+              color: "var(--amber-deep)",
+            }}
+          >
+            <IconPartyPopper size={40} />
+          </div>
           <h1
             style={{
               margin: "0 0 8px",
@@ -239,6 +249,7 @@ export default function RegisterPage() {
             <input
               id="name"
               type="text"
+              autoComplete="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="João Silva"
@@ -253,6 +264,7 @@ export default function RegisterPage() {
             <input
               id="username"
               type="text"
+              autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="joao_silva"
@@ -267,6 +279,7 @@ export default function RegisterPage() {
             <input
               id="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="joao@exemplo.com"
@@ -281,6 +294,7 @@ export default function RegisterPage() {
             <input
               id="password"
               type="password"
+              autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
@@ -295,6 +309,7 @@ export default function RegisterPage() {
             <input
               id="confirmPassword"
               type="password"
+              autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="••••••••"

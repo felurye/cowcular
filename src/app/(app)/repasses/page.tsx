@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { IconArrowDown, IconArrowLeftRight, IconArrowUp } from "@/components/icons";
+import { useEscapeKey } from "@/hooks/use-escape-key";
 import { useConfirmTransfer, useMarkTransferPaid, useTransferList } from "@/hooks/use-transfers";
 import { fmtDate } from "@/lib/date-utils";
 import { useAuthStore } from "@/store/auth";
@@ -80,6 +82,7 @@ function MarkPaidModal({
   onConfirm: (description: string) => void;
 }) {
   const [description, setDescription] = useState("");
+  useEscapeKey(onClose);
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: modal backdrop closes on click
@@ -340,9 +343,14 @@ export default function RepassesPage() {
                   background: filterDir === d ? "var(--surface)" : "transparent",
                   color: filterDir === d ? "var(--ink)" : "var(--ink-soft)",
                   boxShadow: filterDir === d ? "0 1px 3px rgba(40,30,10,.1)" : "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
                 }}
               >
-                {d === "all" ? "Todos" : d === "sent" ? "↑ Devo" : "↓ Me devem"}
+                {d === "sent" && <IconArrowUp size={13} />}
+                {d === "received" && <IconArrowDown size={13} />}
+                {d === "all" ? "Todos" : d === "sent" ? "Devo" : "Me devem"}
               </button>
             ))}
           </div>
@@ -412,7 +420,7 @@ export default function RepassesPage() {
               gap: 12,
             }}
           >
-            <span style={{ fontSize: 48 }}>⇄</span>
+            <IconArrowLeftRight size={48} />
             <p style={{ fontSize: 15, margin: 0, color: "var(--ink-soft)" }}>
               Nenhum repasse encontrado.
             </p>
@@ -444,12 +452,12 @@ export default function RepassesPage() {
                       borderRadius: "50%",
                       display: "grid",
                       placeItems: "center",
-                      fontSize: 18,
+                      color: isSent ? "var(--coral)" : "var(--teal-deep)",
                       background: isSent ? "rgba(194,96,63,.1)" : "rgba(63,167,160,.1)",
                       flexShrink: 0,
                     }}
                   >
-                    {isSent ? "↑" : "↓"}
+                    {isSent ? <IconArrowUp size={16} /> : <IconArrowDown size={16} />}
                   </div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>

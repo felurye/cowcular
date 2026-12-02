@@ -1,6 +1,21 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import type { ComponentType } from "react";
+import {
+  IconArrowLeftRight,
+  IconBanknote,
+  IconBarChart,
+  IconBell,
+  IconCalendar,
+  IconCheck,
+  IconClock,
+  IconHandshake,
+  IconLock,
+  type IconProps,
+  IconUndo,
+  IconWave,
+} from "@/components/icons";
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -18,39 +33,39 @@ interface Notification {
 const NOTIFICATION_CONFIG: Record<
   string,
   {
-    icon: string;
+    icon: ComponentType<IconProps>;
     label: (p: Record<string, unknown>) => string;
     href: (p: Record<string, unknown>) => string;
   }
 > = {
   GROUP_INVITE: {
-    icon: "👋",
+    icon: IconWave,
     label: (p) => `Você foi convidado para ${p.groupName ?? "um grupo"}`,
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
   NEW_ACCOUNT: {
-    icon: "💸",
+    icon: IconBanknote,
     label: (p) => `Nova conta em ${p.groupName ?? "um grupo"}`,
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
   TRANSFER_PENDING: {
-    icon: "⇄",
+    icon: IconArrowLeftRight,
     label: () => "Novo repasse aguardando pagamento",
     href: () => "/repasses",
   },
   TRANSFER_CONFIRMED: {
-    icon: "✓",
+    icon: IconCheck,
     label: () => "Repasse confirmado",
     href: () => "/repasses",
   },
   MONTH_CLOSED: {
-    icon: "📊",
+    icon: IconBarChart,
     label: (p) =>
       `Mês ${p.month ?? ""}/${p.year ?? ""} fechado${p.groupName ? ` em ${p.groupName}` : ""}`,
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
   MONTH_SETTLED: {
-    icon: "🤝",
+    icon: IconHandshake,
     label: (p) =>
       p.month
         ? `Repasses de ${p.month}/${p.year} quitados${p.groupName ? ` em ${p.groupName}` : ""}`
@@ -58,7 +73,7 @@ const NOTIFICATION_CONFIG: Record<
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
   SETTLEMENT_REVERTED: {
-    icon: "↩️",
+    icon: IconUndo,
     label: (p) =>
       p.month
         ? `Quitação de ${p.month}/${p.year} revertida${p.groupName ? ` em ${p.groupName}` : ""}`
@@ -66,17 +81,17 @@ const NOTIFICATION_CONFIG: Record<
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
   MONTH_AWAITING_CLOSE: {
-    icon: "⏰",
+    icon: IconClock,
     label: (p) => `Mês ${p.month ?? ""}/${p.year ?? ""} aguardando fechamento`,
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
   GROUP_CLOSED: {
-    icon: "🔒",
+    icon: IconLock,
     label: (p) => `Grupo ${p.groupName ?? ""} encerrado`,
     href: () => "/dashboard",
   },
   ACCOUNT_DUE: {
-    icon: "📅",
+    icon: IconCalendar,
     label: (p) => `Conta vencendo: ${p.title ?? ""}`,
     href: (p) => (p.groupId ? `/groups/${p.groupId}` : "/dashboard"),
   },
@@ -212,7 +227,7 @@ export default function NotificationsPage() {
               gap: 12,
             }}
           >
-            <span style={{ fontSize: 48 }}>🔔</span>
+            <IconBell size={48} style={{ color: "var(--ink-faint)" }} />
             <p style={{ fontSize: 15, margin: 0, color: "var(--ink-soft)" }}>
               Sem notificações por aqui.
             </p>
@@ -221,7 +236,7 @@ export default function NotificationsPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 8 }}>
             {notifications.map((n) => {
               const cfg = NOTIFICATION_CONFIG[n.type];
-              const icon = cfg?.icon ?? "🔔";
+              const NotifIcon = cfg?.icon ?? IconBell;
               const label = cfg?.label(n.payload) ?? n.type;
               return (
                 <button
@@ -251,11 +266,11 @@ export default function NotificationsPage() {
                       background: n.read ? "var(--surface-2)" : "rgba(232,162,61,.14)",
                       display: "grid",
                       placeItems: "center",
-                      fontSize: 20,
+                      color: n.read ? "var(--ink-soft)" : "var(--amber-deep)",
                       flexShrink: 0,
                     }}
                   >
-                    {icon}
+                    <NotifIcon size={19} />
                   </div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>

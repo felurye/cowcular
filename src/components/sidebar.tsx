@@ -3,21 +3,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
+import {
+  IconArrowLeftRight,
+  IconBarChart,
+  IconBell,
+  IconGauge,
+  IconLogOut,
+  IconPlus,
+  IconUser,
+  IconUsers,
+} from "@/components/icons";
 import { useGroupList } from "@/hooks/use-groups";
 import { useNotificationList } from "@/hooks/use-notifications";
 import { useTransferList } from "@/hooks/use-transfers";
+import { GroupTypeIcon } from "@/lib/group-icons";
 import { getSupabase } from "@/lib/supabase";
 import { useAuthStore } from "@/store/auth";
-
-const GROUP_EMOJI: Record<string, string> = {
-  HOME: "🏠",
-  TRIP: "✈️",
-  BBQ: "🍖",
-  GIFT: "🎁",
-  FUNDRAISER: "💰",
-  GENERAL: "📋",
-};
 
 function NavItem({
   icon,
@@ -28,7 +31,7 @@ function NavItem({
   sub,
   onClick,
 }: {
-  icon: string;
+  icon: ReactNode;
   label: string;
   href: string;
   active: boolean;
@@ -56,7 +59,7 @@ function NavItem({
         transition: "background .12s",
       }}
     >
-      <span style={{ fontSize: sub ? 15 : 17, width: 20, textAlign: "center" }}>{icon}</span>
+      <span style={{ width: 20, display: "inline-flex", justifyContent: "center" }}>{icon}</span>
       <span style={{ flex: 1 }}>{label}</span>
       {badge != null && badge > 0 && (
         <span
@@ -87,7 +90,7 @@ function BottomNavItem({
   active,
   badge,
 }: {
-  icon: string;
+  icon: ReactNode;
   label: string;
   href: string;
   active: boolean;
@@ -108,7 +111,7 @@ function BottomNavItem({
         position: "relative",
       }}
     >
-      <span style={{ fontSize: 21 }}>{icon}</span>
+      {icon}
       <span
         style={{
           fontSize: 10.5,
@@ -256,17 +259,27 @@ export function Sidebar() {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-        <NavItem icon="◎" label="Dashboard" href="/dashboard" active={pathname === "/dashboard"} />
         <NavItem
-          icon="⇄"
+          icon={<IconGauge size={17} />}
+          label="Dashboard"
+          href="/dashboard"
+          active={pathname === "/dashboard"}
+        />
+        <NavItem
+          icon={<IconArrowLeftRight size={17} />}
           label="Repasses"
           href="/repasses"
           active={pathname === "/repasses"}
           badge={pendingTransfers}
         />
-        <NavItem icon="▤" label="Relatórios" href="/reports" active={pathname === "/reports"} />
         <NavItem
-          icon="🔔"
+          icon={<IconBarChart size={17} />}
+          label="Relatórios"
+          href="/reports"
+          active={pathname === "/reports"}
+        />
+        <NavItem
+          icon={<IconBell size={17} />}
           label="Notificações"
           href="/notifications"
           active={pathname === "/notifications"}
@@ -297,14 +310,12 @@ export function Sidebar() {
         }}
       >
         {groups?.map((g) => {
-          const icon =
-            g.type === "HOME" ? GROUP_EMOJI.HOME : (GROUP_EMOJI[g.event_type ?? "GENERAL"] ?? "📋");
           const href = `/groups/${g.id}`;
           return (
             <NavItem
               key={g.id}
               sub
-              icon={icon}
+              icon={<GroupTypeIcon type={g.type} eventType={g.event_type} size={15} />}
               label={g.name}
               href={href}
               active={pathname === href}
@@ -329,7 +340,10 @@ export function Sidebar() {
             textDecoration: "none",
           }}
         >
-          <span style={{ fontSize: 16, width: 20, textAlign: "center" }}>＋</span> Novo grupo
+          <span style={{ width: 20, display: "inline-flex", justifyContent: "center" }}>
+            <IconPlus size={15} />
+          </span>
+          Novo grupo
         </Link>
       </div>
 
@@ -361,12 +375,12 @@ export function Sidebar() {
             background: "none",
             border: "none",
             color: "var(--ink-faint)",
-            fontSize: 16,
+            display: "flex",
             cursor: "pointer",
             padding: 4,
           }}
         >
-          ⎋
+          <IconLogOut size={17} />
         </button>
       </div>
     </aside>
@@ -433,16 +447,12 @@ export function BottomNav() {
               Meus grupos
             </div>
             {groups?.map((g) => {
-              const icon =
-                g.type === "HOME"
-                  ? GROUP_EMOJI.HOME
-                  : (GROUP_EMOJI[g.event_type ?? "GENERAL"] ?? "📋");
               const href = `/groups/${g.id}`;
               return (
                 <NavItem
                   key={g.id}
                   sub
-                  icon={icon}
+                  icon={<GroupTypeIcon type={g.type} eventType={g.event_type} size={15} />}
                   label={g.name}
                   href={href}
                   active={pathname === href}
@@ -468,7 +478,10 @@ export function BottomNav() {
                 textDecoration: "none",
               }}
             >
-              <span style={{ fontSize: 16, width: 20, textAlign: "center" }}>＋</span> Novo grupo
+              <span style={{ width: 20, display: "inline-flex", justifyContent: "center" }}>
+                <IconPlus size={15} />
+              </span>
+              Novo grupo
             </Link>
           </div>
         </div>
@@ -491,13 +504,13 @@ export function BottomNav() {
         }}
       >
         <BottomNavItem
-          icon="◎"
+          icon={<IconGauge size={21} />}
           label="Dashboard"
           href="/dashboard"
           active={pathname === "/dashboard"}
         />
         <BottomNavItem
-          icon="⇄"
+          icon={<IconArrowLeftRight size={21} />}
           label="Repasses"
           href="/repasses"
           active={pathname === "/repasses"}
@@ -520,7 +533,7 @@ export function BottomNav() {
             fontFamily: "var(--font-body)",
           }}
         >
-          <span style={{ fontSize: 21 }}>👥</span>
+          <IconUsers size={21} />
           <span
             style={{
               fontSize: 10.5,
@@ -532,13 +545,18 @@ export function BottomNav() {
           </span>
         </button>
         <BottomNavItem
-          icon="🔔"
+          icon={<IconBell size={21} />}
           label="Avisos"
           href="/notifications"
           active={pathname === "/notifications"}
           badge={unreadNotifications}
         />
-        <BottomNavItem icon="👤" label="Perfil" href="/profile" active={pathname === "/profile"} />
+        <BottomNavItem
+          icon={<IconUser size={21} />}
+          label="Perfil"
+          href="/profile"
+          active={pathname === "/profile"}
+        />
       </nav>
     </>
   );
