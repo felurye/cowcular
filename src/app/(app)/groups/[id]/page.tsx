@@ -303,12 +303,12 @@ function ModalCard({
   title,
   onClose,
   children,
-  maxWidth = 480,
+  maxWidth = "clamp(560px, 38vw, 720px)",
 }: {
   title: string;
   onClose: () => void;
   children: React.ReactNode;
-  maxWidth?: number;
+  maxWidth?: string;
 }) {
   return (
     <div
@@ -615,7 +615,7 @@ function CreateAccountModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Nova conta" onClose={onClose} maxWidth={500}>
+      <ModalCard title="Nova conta" onClose={onClose} maxWidth="clamp(580px, 38vw, 740px)">
         {error && <ErrorBanner msg={error} />}
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div
@@ -1017,7 +1017,7 @@ function EditAccountModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Editar conta" onClose={onClose} maxWidth={500}>
+      <ModalCard title="Editar conta" onClose={onClose} maxWidth="clamp(580px, 38vw, 740px)">
         {error && <ErrorBanner msg={error} />}
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div
@@ -1871,7 +1871,11 @@ function MarkTransferPaidModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Marcar repasse como pago" onClose={onClose} maxWidth={400}>
+      <ModalCard
+        title="Marcar repasse como pago"
+        onClose={onClose}
+        maxWidth="clamp(480px, 38vw, 640px)"
+      >
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -2262,7 +2266,7 @@ function InviteModal({ groupId, onClose }: { groupId: string; onClose: () => voi
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Convidar membro" onClose={onClose} maxWidth={400}>
+      <ModalCard title="Convidar membro" onClose={onClose} maxWidth="clamp(480px, 38vw, 640px)">
         {error && <ErrorBanner msg={error} />}
         {success ? (
           <div
@@ -2364,7 +2368,11 @@ function AddExternalModal({ groupId, onClose }: { groupId: string; onClose: () =
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Adicionar participante externo" onClose={onClose} maxWidth={400}>
+      <ModalCard
+        title="Adicionar participante externo"
+        onClose={onClose}
+        maxWidth="clamp(480px, 38vw, 640px)"
+      >
         {error && <ErrorBanner msg={error} />}
         <form
           onSubmit={(e) => {
@@ -2467,7 +2475,7 @@ function EditGroupModal({
 
   return (
     <ModalBackdrop onClose={onClose}>
-      <ModalCard title="Editar grupo" onClose={onClose} maxWidth={440}>
+      <ModalCard title="Editar grupo" onClose={onClose} maxWidth="clamp(520px, 38vw, 680px)">
         {error && <ErrorBanner msg={error} />}
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
@@ -3966,7 +3974,7 @@ export default function GroupPage() {
           <ModalCard
             title="Encerrar grupo"
             onClose={() => setShowCloseConfirm(false)}
-            maxWidth={400}
+            maxWidth="clamp(480px, 38vw, 640px)"
           >
             {closeError && <ErrorBanner msg={closeError} />}
             <p style={{ fontSize: 14.5, color: "var(--ink-soft)", marginTop: 0 }}>
@@ -4020,7 +4028,7 @@ export default function GroupPage() {
           <ModalCard
             title="Reabrir grupo"
             onClose={() => setShowReopenConfirm(false)}
-            maxWidth={400}
+            maxWidth="clamp(480px, 38vw, 640px)"
           >
             {reopenError && <ErrorBanner msg={reopenError} />}
             <p style={{ fontSize: 14.5, color: "var(--ink-soft)", marginTop: 0 }}>
@@ -4074,7 +4082,7 @@ export default function GroupPage() {
           <ModalCard
             title="Excluir grupo"
             onClose={() => setShowDeleteConfirm(false)}
-            maxWidth={400}
+            maxWidth="clamp(480px, 38vw, 640px)"
           >
             {deleteError && <ErrorBanner msg={deleteError} />}
             <p style={{ fontSize: 14.5, color: "var(--ink-soft)", marginTop: 0 }}>

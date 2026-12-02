@@ -504,7 +504,7 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
           borderRadius: 20,
           padding: 28,
           width: "100%",
-          maxWidth: 400,
+          maxWidth: "clamp(480px, 38vw, 640px)",
           boxShadow: "0 24px 60px -16px rgba(40,30,10,.3)",
         }}
       >
