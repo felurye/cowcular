@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T13:44:42.981Z",
+  "title": "Design System: Cowcular",
+  "extensions": {
+    "colorMeta": {
+      "amber": {
+        "role": "primary",
+        "displayName": "Âmbar",
+        "canonical": "#E8A23D",
+        "tonalRamp": [
+          "oklch(15% 0.063 72)",
+          "oklch(27% 0.098 72)",
+          "oklch(39% 0.126 72)",
+          "oklch(51% 0.140 72)",
+          "oklch(62% 0.140 72)",
+          "oklch(73% 0.119 72)",
+          "oklch(84% 0.077 72)",
+          "oklch(95% 0.028 72)"
+        ]
+      },
+      "amber-deep": {
+        "role": "primary",
+        "displayName": "Âmbar profundo",
+        "canonical": "#C07F1E",
+        "tonalRamp": [
+          "oklch(15% 0.059 71)",
+          "oklch(27% 0.091 71)",
+          "oklch(39% 0.117 71)",
+          "oklch(51% 0.131 71)",
+          "oklch(62% 0.131 71)",
+          "oklch(73% 0.111 71)",
+          "oklch(84% 0.072 71)",
+          "oklch(95% 0.026 71)"
+        ]
+      },
+      "amber-soft": {
+        "role": "primary",
+        "displayName": "Âmbar suave",
+        "canonical": "#F2CB86",
+        "tonalRamp": [
+          "oklch(15% 0.044 81)",
+          "oklch(27% 0.068 81)",
+          "oklch(39% 0.088 81)",
+          "oklch(51% 0.097 81)",
+          "oklch(62% 0.097 81)",
+          "oklch(73% 0.083 81)",
+          "oklch(84% 0.054 81)",
+          "oklch(95% 0.019 81)"
+        ]
+      },
+      "on-amber": {
+        "role": "primary",
+        "displayName": "Marrom sobre âmbar",
+        "canonical": "#3A2A08",
+        "tonalRamp": [
+          "oklch(15% 0.024 82)",
+          "oklch(27% 0.037 82)",
+          "oklch(39% 0.048 82)",
+          "oklch(51% 0.053 82)",
+          "oklch(62% 0.053 82)",
+          "oklch(73% 0.045 82)",
+          "oklch(84% 0.029 82)",
+          "oklch(95% 0.011 82)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Verde-azulado",
+        "canonical": "#3FA7A0",
+        "tonalRamp": [
+          "oklch(15% 0.043 189)",
+          "oklch(27% 0.067 189)",
+          "oklch(39% 0.086 189)",
+          "oklch(51% 0.095 189)",
+          "oklch(62% 0.095 189)",
+          "oklch(73% 0.081 189)",
+          "oklch(84% 0.052 189)",
+          "oklch(95% 0.019 189)"
+        ]
+      },
+      "teal-deep": {
+        "role": "secondary",
+        "displayName": "Verde-azulado profundo",
+        "canonical": "#2E8079",
+        "tonalRamp": [
+          "oklch(15% 0.036 187)",
+          "oklch(27% 0.055 187)",
+          "oklch(39% 0.071 187)",
+          "oklch(51% 0.079 187)",
+          "oklch(62% 0.079 187)",
+          "oklch(73% 0.067 187)",
+          "oklch(84% 0.043 187)",
+          "oklch(95% 0.016 187)"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Coral",
+        "canonical": "#C2603F",
+        "tonalRamp": [
+          "oklch(15% 0.060 39)",
+          "oklch(27% 0.094 39)",
+          "oklch(39% 0.121 39)",
+          "oklch(51% 0.134 39)",
+          "oklch(62% 0.134 39)",
+          "oklch(73% 0.114 39)",
+          "oklch(84% 0.074 39)",
+          "oklch(95% 0.027 39)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Creme",
+        "canonical": "#FBF7F0",
+        "tonalRamp": [
+          "oklch(15% 0.005 82)",
+          "oklch(27% 0.007 82)",
+          "oklch(39% 0.009 82)",
+          "oklch(51% 0.010 82)",
+          "oklch(62% 0.010 82)",
+          "oklch(73% 0.009 82)",
+          "oklch(84% 0.006 82)",
+          "oklch(95% 0.002 82)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(62% 0.000 90)",
+          "oklch(73% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "surface-alt": {
+        "role": "neutral",
+        "displayName": "Creme de navegação",
+        "canonical": "#F6F1E8",
+        "tonalRamp": [
+          "oklch(15% 0.006 82)",
+          "oklch(27% 0.009 82)",
+          "oklch(39% 0.012 82)",
+          "oklch(51% 0.013 82)",
+          "oklch(62% 0.013 82)",
+          "oklch(73% 0.011 82)",
+          "oklch(84% 0.007 82)",
+          "oklch(95% 0.003 82)"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Creme escuro",
+        "canonical": "#EFE8DB",
+        "tonalRamp": [
+          "oklch(15% 0.009 83)",
+          "oklch(27% 0.013 83)",
+          "oklch(39% 0.017 83)",
+          "oklch(51% 0.019 83)",
+          "oklch(62% 0.019 83)",
+          "oklch(73% 0.016 83)",
+          "oklch(84% 0.010 83)",
+          "oklch(95% 0.004 83)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "#EBE3D6",
+        "tonalRamp": [
+          "oklch(15% 0.009 80)",
+          "oklch(27% 0.014 80)",
+          "oklch(39% 0.018 80)",
+          "oklch(51% 0.019 80)",
+          "oklch(62% 0.019 80)",
+          "oklch(73% 0.017 80)",
+          "oklch(84% 0.011 80)",
+          "oklch(95% 0.004 80)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Linha forte",
+        "canonical": "#998A6E",
+        "tonalRamp": [
+          "oklch(15% 0.020 83)",
+          "oklch(27% 0.031 83)",
+          "oklch(39% 0.039 83)",
+          "oklch(51% 0.044 83)",
+          "oklch(62% 0.044 83)",
+          "oklch(73% 0.037 83)",
+          "oklch(84% 0.024 83)",
+          "oklch(95% 0.009 83)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#2A241B",
+        "tonalRamp": [
+          "oklch(15% 0.008 78)",
+          "oklch(27% 0.013 78)",
+          "oklch(39% 0.017 78)",
+          "oklch(51% 0.018 78)",
+          "oklch(62% 0.018 78)",
+          "oklch(73% 0.016 78)",
+          "oklch(84% 0.010 78)",
+          "oklch(95% 0.004 78)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#6F6757",
+        "tonalRamp": [
+          "oklch(15% 0.012 85)",
+          "oklch(27% 0.018 85)",
+          "oklch(39% 0.024 85)",
+          "oklch(51% 0.026 85)",
+          "oklch(62% 0.026 85)",
+          "oklch(73% 0.022 85)",
+          "oklch(84% 0.014 85)",
+          "oklch(95% 0.005 85)"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Tinta tênue",
+        "canonical": "#766E60",
+        "tonalRamp": [
+          "oklch(15% 0.011 82)",
+          "oklch(27% 0.016 82)",
+          "oklch(39% 0.021 82)",
+          "oklch(51% 0.023 82)",
+          "oklch(62% 0.023 82)",
+          "oklch(73% 0.020 82)",
+          "oklch(84% 0.013 82)",
+          "oklch(95% 0.005 82)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "display",
+        "purpose": "Números em destaque."
+      },
+      "headline": {
+        "displayName": "headline",
+        "purpose": "Título da página."
+      },
+      "title": {
+        "displayName": "title",
+        "purpose": "Título de modal."
+      },
+      "section": {
+        "displayName": "section",
+        "purpose": "Título de seção."
+      },
+      "body": {
+        "displayName": "body",
+        "purpose": "Linhas, campos e botões."
+      },
+      "body-sm": {
+        "displayName": "body-sm",
+        "purpose": "Texto secundário e botões compactos."
+      },
+      "label": {
+        "displayName": "label",
+        "purpose": "Rótulo de campo."
+      },
+      "overline": {
+        "displayName": "overline",
+        "purpose": "Agrupamento dentro de lista."
+      },
+      "code": {
+        "displayName": "code",
+        "purpose": "Código de grupo."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selecionado",
+        "value": "0 1px 3px rgba(40,30,10,.12)",
+        "purpose": "Opção ativa."
+      },
+      {
+        "name": "cartao-hover",
+        "value": "0 8px 24px -12px rgba(40,30,10,.22)",
+        "purpose": "Cartão de grupo sob o cursor."
+      },
+      {
+        "name": "painel",
+        "value": "0 2px 12px -4px rgba(40,30,10,.08)",
+        "purpose": "Painel em repouso."
+      },
+      {
+        "name": "modal",
+        "value": "0 24px 60px -16px rgba(40,30,10,.3)",
+        "purpose": "Janelas."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Entrada e resposta ao toque."
+      },
+      {
+        "name": "ease-in",
+        "value": "cubic-bezier(0.3, 0, 1, 1)",
+        "purpose": "Saída."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Movimento contínuo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal do contexto.",
+      "html": "<button class=\"ds-btn-primary\">Criar grupo</button>",
+      "css": ".ds-btn-primary{background:var(--amber);color:#3a2a08;border:none;border-radius:11px;padding:10px 16px;font-size:14px;font-weight:680;cursor:pointer;font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-btn-primary{transition:transform 120ms var(--ease-out),filter 120ms var(--ease-out)}.ds-btn-primary:hover{filter:brightness(.96)}.ds-btn-primary:active{transform:scale(.97);filter:brightness(.92)}.ds-btn-primary:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    },
+    {
+      "name": "Botão secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cancelar ou ação alternativa.",
+      "html": "<button class=\"ds-btn-secondary\">Cancelar</button>",
+      "css": ".ds-btn-secondary{background:transparent;color:var(--ink);border:1.5px solid var(--line-strong);border-radius:11px;padding:10px 16px;font-size:14px;font-weight:650;cursor:pointer;font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-btn-secondary{transition:transform 120ms var(--ease-out),filter 120ms var(--ease-out)}.ds-btn-secondary:hover{filter:brightness(.96)}.ds-btn-secondary:active{transform:scale(.97);filter:brightness(.92)}.ds-btn-secondary:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    },
+    {
+      "name": "Botão de risco",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Encerrar ou excluir.",
+      "html": "<button class=\"ds-btn-danger\">Encerrar grupo</button>",
+      "css": ".ds-btn-danger{background:var(--coral);color:#fff;border:none;border-radius:11px;padding:10px 16px;font-size:14px;font-weight:680;cursor:pointer;font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-btn-danger{transition:transform 120ms var(--ease-out),filter 120ms var(--ease-out)}.ds-btn-danger:hover{filter:brightness(.96)}.ds-btn-danger:active{transform:scale(.97);filter:brightness(.92)}.ds-btn-danger:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo com rótulo visível.",
+      "html": "<label class=\"ds-field\">Nome<input class=\"ds-input\" placeholder=\"Casa do João\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-soft);font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-input{border:1px solid var(--line-strong);border-radius:11px;padding:10px 14px;font-size:14px;color:var(--ink);background:var(--surface);font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-input:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    },
+    {
+      "name": "Controle segmentado",
+      "kind": "custom",
+      "refersTo": "segmented-control",
+      "description": "Duas ou três escolhas exclusivas.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-item ds-on\" aria-pressed=\"true\">Lar</button><button class=\"ds-seg-item\" aria-pressed=\"false\">Grupo Avulso</button></div>",
+      "css": ".ds-seg{display:flex;background:var(--surface-2);border-radius:11px;padding:3px;gap:2px}.ds-seg-item{flex:1;border:none;border-radius:8px;padding:8px 12px;font-size:13.5px;font-weight:650;background:transparent;color:var(--ink-soft);cursor:pointer;font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(40,30,10,.12)}.ds-seg-item{transition:transform 120ms var(--ease-out),filter 120ms var(--ease-out)}.ds-seg-item:hover{filter:brightness(.96)}.ds-seg-item:active{transform:scale(.97);filter:brightness(.92)}.ds-seg-item:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    },
+    {
+      "name": "Etiqueta de Lar",
+      "kind": "chip",
+      "refersTo": "colors.teal-deep",
+      "description": "Tipo do grupo.",
+      "html": "<span class=\"ds-chip\">Lar</span>",
+      "css": ".ds-chip{display:inline-flex;background:rgba(63,167,160,.16);color:var(--teal-deep);font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:8px;font-family:var(--font-body,'Hanken Grotesk',sans-serif);}"
+    },
+    {
+      "name": "Linha de repasse",
+      "kind": "card",
+      "refersTo": "list-row",
+      "description": "Repasse que precisa de ação.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-ic\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/></svg></span><span class=\"ds-row-tx\">Pagar para Bruno<small>Dez 2026</small></span><b class=\"ds-row-v\">R$ 842,50</b></a>",
+      "css": ".ds-row{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface);border:1px solid rgba(194,96,63,.25);border-radius:13px;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:650;font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-row-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--coral);background:rgba(194,96,63,.1)}.ds-row-tx{flex:1}.ds-row-tx small{display:block;font-size:12px;font-weight:400;color:var(--ink-faint);margin-top:2px}.ds-row-v{font-size:15px;color:var(--coral)}.ds-row:hover{border-color:var(--coral)}.ds-row:active{filter:brightness(.97)}.ds-row:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    },
+    {
+      "name": "Cartão de grupo",
+      "kind": "card",
+      "refersTo": "group-card",
+      "description": "Entrada para um grupo.",
+      "html": "<a class=\"ds-gcard\" href=\"#\"><span class=\"ds-gcard-ic\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><path d=\"M9 21v-8h6v8\"/></svg></span><span>Nossa casa<small>2 membros</small></span></a>",
+      "css": ".ds-gcard{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;color:var(--ink);font-size:15.5px;font-weight:700;transition:transform .15s,box-shadow .15s,border-color .15s;font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-gcard-ic{width:48px;height:48px;border-radius:13px;background:var(--surface-alt);color:var(--amber-deep);display:grid;place-items:center}.ds-gcard small{display:block;font-size:12.5px;font-weight:400;color:var(--ink-faint);margin-top:4px}.ds-gcard:hover{border-color:var(--line-strong);box-shadow:0 8px 24px -12px rgba(40,30,10,.22);transform:translateY(-2px)}.ds-gcard:active{transform:none}.ds-gcard:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    },
+    {
+      "name": "Item de navegação ativo",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Página atual na barra lateral.",
+      "html": "<a class=\"ds-nav\" href=\"#\" aria-current=\"page\">Repasses<span class=\"ds-badge\">3</span></a>",
+      "css": ".ds-nav{display:flex;align-items:center;background:var(--surface);color:var(--ink);padding:10px 12px;border-radius:11px;text-decoration:none;font-size:14.5px;font-weight:700;box-shadow:0 1px 3px rgba(40,30,10,.10);font-family:var(--font-body,'Hanken Grotesk',sans-serif);}.ds-badge{margin-left:auto;background:var(--coral);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px;box-sizing:border-box}.ds-nav:hover{filter:brightness(.98)}.ds-nav:active{filter:brightness(.95)}.ds-nav:focus-visible{outline:2px solid var(--amber-deep);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A mesa da cozinha",
+    "overview": "O Cowcular é o lugar onde o casal senta para acertar as contas. O fundo é creme, as superfícies são brancas como papel sobre a mesa e o âmbar marca o próximo passo. É doméstico e claro, nunca institucional.\n\nA calma vem da ordem: título, seção, linha, valor. Uma pessoa deve encontrar o que precisa pagar ou confirmar sem atravessar uma tabela. A logo é o sino; a vaca aparece nas telas vazias e no convite, e sai de cena quando o assunto é dinheiro.\n\nO sistema rejeita quatro aparências: app de banco, planilha densa, painel SaaS genérico e app infantil.",
+    "keyCharacteristics": [
+      "Neutros quentes, sem cinza puro.",
+      "Âmbar para agir; verde-azulado para o que está resolvido ou pertence ao Lar; coral para dívida, vencimento e erro.",
+      "Títulos com personalidade (Bricolage Grotesque) e dados em uma fonte discreta (Hanken Grotesk).",
+      "Cantos arredondados e bordas finas, com pouca sombra.",
+      "Apenas tema claro."
+    ],
+    "rules": [
+      {
+        "name": "The Amber Acts Rule",
+        "body": "Fundo âmbar cheio significa \"faça isto\". Não use para decorar nem para indicar estado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status in Words Rule",
+        "body": "Cor de estado vem sempre acompanhada de texto ou ícone. Fundos de estado usam a própria cor entre 7% e 16% de opacidade.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Text Rule",
+        "body": "Contraste sobre branco: âmbar profundo 3,34:1, verde-azulado 2,90:1, coral 4,17:1. Nenhum dos três atinge 4,5:1; em texto pequeno novo, use a família Tinta e deixe a cor para o ícone. O código atual ainda usa essas cores em textos pequenos.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper on the Table Rule",
+        "body": "Linhas de lista não têm sombra. Só o que está selecionado, sob o cursor ou acima da página se levanta.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar os tokens de `src/app/globals.css` em vez de repetir hexadecimais.",
+      "Do manter uma única ação âmbar cheia por contexto.",
+      "Do escrever a direção do dinheiro em palavras: \"Pagar para\", \"Confirmar recebimento de\".",
+      "Do respeitar `prefers-reduced-motion` e manter o contorno de foco visível.",
+      "Do reservar a vaca para telas vazias e convite; a logo é o sino."
+    ],
+    "donts": [
+      "Don't parecer um app de banco: nada de azul corporativo ou tom institucional.",
+      "Don't montar uma planilha densa; prefira linhas com uma frase e um valor.",
+      "Don't cair no painel SaaS genérico: sem degradês nem métricas decorativas.",
+      "Don't infantilizar: sem mascote ou piada junto de dívida, cobrança ou erro.",
+      "Don't usar preto puro, cinza frio ou sombra preta.",
+      "Don't usar coral para enfeite; ele significa dívida, vencimento ou erro."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "126c604dac7da01e8092d433be23c73335c425b6e94f78917aba37e049b01aad"
+  }
+}
