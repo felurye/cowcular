@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Cowcular</title>
+  <path fill="#E8A23D" fill-rule="evenodd" d="M96 60V48A32 32 0 0 1 160 48V60H171Q185 60 189 74L221 192Q225 208 209 208H47Q31 208 35 192L67 74Q71 60 85 60ZM114 60H142V48A14 14 0 0 0 114 48ZM128 82A15 15 0 1 0 128 112A15 15 0 1 0 128 82ZM84 124H172V146H84ZM128 158A15 15 0 1 0 128 188A15 15 0 1 0 128 158Z"/>
+  <path fill="#2A241B" fill-rule="evenodd" d="M100 220H156A28 26 0 0 1 100 220Z"/>
+</svg>

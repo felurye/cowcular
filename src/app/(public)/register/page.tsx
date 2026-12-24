@@ -95,7 +95,7 @@ export default function RegisterPage() {
           }}
         >
           <Image
-            src="/cow.png"
+            src="/logo.svg"
             width={40}
             height={40}
             alt="Cowcular"
@@ -180,7 +180,7 @@ export default function RegisterPage() {
           }}
         >
           <Image
-            src="/cow.png"
+            src="/logo.svg"
             width={40}
             height={40}
             alt="Cowcular"

@@ -239,7 +239,7 @@ export function Sidebar() {
     >
       <div style={{ padding: "4px 8px 18px", display: "flex", alignItems: "center", gap: 9 }}>
         <Image
-          src="/cow.png"
+          src="/logo.svg"
           width={30}
           height={30}
           alt="Cowcular"

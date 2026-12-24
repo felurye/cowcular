@@ -71,7 +71,8 @@ O diferencial é a combinação de quatro coisas no mesmo app:
 ## Brand Commitments
 
 - **Nome:** Cowcular, trocadilho com _cow_, _calcular_ e _lar_. Também funciona como verbo: "vamos cowcular isso".
-- **Mascote:** a vaca, em `public/cow.png`.
+- **Logo:** o sino da vaca com o sinal de dividir, em `public/logo.svg`. Versões e regras em `docs/brand/logo/`.
+- **Mascote:** a vaca, em `public/cow.png`. Aparece na tela vazia e no convite, não como logo.
 - **Idioma:** português do Brasil.
 - **Voz:** informal e bem-humorada em momentos leves, como boas-vindas e telas vazias. Direta e neutra em valores, dívidas, cobranças e erros.
 

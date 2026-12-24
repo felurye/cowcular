@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Cowcular</title>
+  <path id="mancha" fill="#FBF7F0" fill-rule="evenodd" d="M64 146.4V124C40 132 16 124 6 102C24 86 48 82 67 92C70 84 74 77 80 71C52 62 44 38 60 16C66 36 84 53 114 53H146C146 90 121 94 121 126.2A84 58 0 0 0 64 146.4ZM94 96A12 12 0 1 0 94 120A12 12 0 1 0 94 96Z"/>
+  <path id="outra-parte" fill="#E8A23D" fill-rule="evenodd" d="M192 146.4V124C216 132 240 124 250 102C232 86 208 82 189 92C186 84 182 77 176 71C204 62 212 38 196 16C191.2 32.1 178.5 46.3 158.0 51.2C157 94 133 98 133 126.1A84 58 0 0 1 192 146.4ZM162 96A12 12 0 1 0 162 120A12 12 0 1 0 162 96Z"/>
+  <path id="focinho" fill="#E8A23D" fill-rule="evenodd" d="M128 136A74 48 0 1 0 128 232A74 48 0 1 0 128 136ZM98 170A10 13 0 1 1 98 196A10 13 0 1 1 98 170ZM158 170A10 13 0 1 1 158 196A10 13 0 1 1 158 170Z"/>
+</svg>

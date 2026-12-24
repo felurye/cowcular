@@ -31,7 +31,7 @@ export default function Home() {
         }}
       >
         <Image
-          src="/cow.png"
+          src="/logo.svg"
           width={80}
           height={80}
           alt="Cowcular"
