@@ -95,22 +95,22 @@ const MONTH_NAMES = [
 ];
 
 const CHART_COLORS = [
-  "#E8A23D",
-  "#3FA7A0",
-  "#C2603F",
-  "#6F6757",
-  "#A79C89",
-  "#2E8079",
-  "#C07F1E",
-  "#5A8B85",
+  "var(--amber)",
+  "var(--teal)",
+  "var(--coral)",
+  "var(--ink-soft)",
+  "var(--line-strong)",
+  "var(--teal-deep)",
+  "var(--amber-deep)",
+  "var(--teal-muted)",
 ];
 
 const TRANSFER_STATUS: Record<string, { label: string; color: string }> = {
-  PENDING: { label: "Pendente", color: "#C07F1E" },
-  AWAITING_CONFIRMATION: { label: "Aguardando", color: "#3FA7A0" },
-  CONFIRMED: { label: "Confirmado", color: "#2E8079" },
-  OFFSET: { label: "Abatido", color: "#A79C89" },
-  EXTERNAL_PAID: { label: "Pago (ext.)", color: "#2E8079" },
+  PENDING: { label: "Pendente", color: "var(--amber-deep)" },
+  AWAITING_CONFIRMATION: { label: "Aguardando", color: "var(--teal)" },
+  CONFIRMED: { label: "Confirmado", color: "var(--teal-deep)" },
+  OFFSET: { label: "Abatido", color: "var(--ink-faint)" },
+  EXTERNAL_PAID: { label: "Pago (ext.)", color: "var(--teal-deep)" },
 };
 
 function fmtAmount(v: number | string, currency = "BRL") {
@@ -294,7 +294,7 @@ export default function ReportsPage() {
                   cursor: "pointer",
                   background: period === p ? "var(--surface)" : "transparent",
                   color: period === p ? "var(--ink)" : "var(--ink-soft)",
-                  boxShadow: period === p ? "0 1px 3px rgba(40,30,10,.1)" : "none",
+                  boxShadow: period === p ? "var(--shadow-raised)" : "none",
                 }}
               >
                 {p}m
@@ -548,9 +548,9 @@ export default function ReportsPage() {
                                 borderRadius: 8,
                                 background:
                                   row.net > 0
-                                    ? "rgba(63,167,160,.12)"
+                                    ? "var(--teal-tint)"
                                     : row.net < 0
-                                      ? "rgba(194,96,63,.1)"
+                                      ? "var(--coral-tint)"
                                       : "var(--surface-2)",
                                 color:
                                   row.net > 0
@@ -649,7 +649,7 @@ export default function ReportsPage() {
                           key={t.id}
                           style={{
                             borderTop: "1px solid var(--line)",
-                            background: isMine ? "rgba(232,162,61,.03)" : undefined,
+                            background: isMine ? "var(--amber-wash)" : undefined,
                           }}
                         >
                           <td style={{ padding: "11px 18px", color: "var(--ink)" }}>
@@ -679,7 +679,7 @@ export default function ReportsPage() {
                                 fontWeight: 650,
                                 padding: "3px 9px",
                                 borderRadius: 7,
-                                background: `${cfg.color}20`,
+                                background: `color-mix(in srgb, ${cfg.color} 12.5%, transparent)`,
                                 color: cfg.color,
                               }}
                             >

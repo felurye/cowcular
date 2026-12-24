@@ -57,7 +57,7 @@ export default function JoinPage() {
             borderRadius: 18,
             padding: 32,
             textAlign: "center",
-            boxShadow: "0 2px 12px -4px rgba(40,30,10,.08)",
+            boxShadow: "var(--shadow-panel)",
           }}
         >
           <IconSearch size={48} style={{ color: "var(--ink-faint)" }} />
@@ -135,7 +135,7 @@ export default function JoinPage() {
           border: "1px solid var(--line)",
           borderRadius: 18,
           padding: 28,
-          boxShadow: "0 2px 12px -4px rgba(40,30,10,.08)",
+          boxShadow: "var(--shadow-panel)",
         }}
       >
         <div style={{ textAlign: "center", marginBottom: 24 }}>
@@ -167,7 +167,7 @@ export default function JoinPage() {
               fontWeight: 650,
               padding: "3px 10px",
               borderRadius: 8,
-              background: group.type === "HOME" ? "rgba(63,167,160,.16)" : "rgba(232,162,61,.14)",
+              background: group.type === "HOME" ? "var(--teal-tint)" : "var(--amber-tint)",
               color: group.type === "HOME" ? "var(--teal-deep)" : "var(--amber-deep)",
             }}
           >
@@ -181,8 +181,8 @@ export default function JoinPage() {
         {joinError && (
           <div
             style={{
-              background: "rgba(194,96,63,.1)",
-              border: "1px solid rgba(194,96,63,.3)",
+              background: "var(--coral-tint)",
+              border: "1px solid var(--coral-line)",
               borderRadius: 10,
               padding: "10px 14px",
               fontSize: 13.5,
@@ -217,7 +217,7 @@ export default function JoinPage() {
             style={{
               width: "100%",
               background: joinMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               border: "none",
               borderRadius: 11,
               padding: "12px 20px",
@@ -246,7 +246,7 @@ export default function JoinPage() {
               style={{
                 display: "block",
                 background: "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 textDecoration: "none",
                 borderRadius: 11,
                 padding: "12px 20px",

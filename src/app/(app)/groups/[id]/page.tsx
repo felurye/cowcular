@@ -198,19 +198,19 @@ const MONTH_NAMES = [
 ];
 
 const STATUS_CONFIG: Record<AccountStatus, { label: string; color: string; bg: string }> = {
-  OPEN: { label: "Aberta", color: "#6F6757", bg: "rgba(111,103,87,.1)" },
-  PAID: { label: "Paga", color: "#2E8079", bg: "rgba(63,167,160,.12)" },
-  DEFERRED: { label: "Adiada", color: "#C07F1E", bg: "rgba(232,162,61,.14)" },
-  CLOSED: { label: "Fechada", color: "#A79C89", bg: "rgba(167,156,137,.12)" },
+  OPEN: { label: "Aberta", color: "var(--ink-soft)", bg: "var(--ink-tint)" },
+  PAID: { label: "Paga", color: "var(--teal-deep)", bg: "var(--teal-tint)" },
+  DEFERRED: { label: "Adiada", color: "var(--amber-deep)", bg: "var(--amber-tint)" },
+  CLOSED: { label: "Fechada", color: "var(--ink-faint)", bg: "var(--ink-tint)" },
 };
 
 const TRANSFER_STATUS_CONFIG: Record<TransferStatus, { label: string; color: string; bg: string }> =
   {
-    PENDING: { label: "Pendente", color: "#C07F1E", bg: "rgba(232,162,61,.14)" },
-    AWAITING_CONFIRMATION: { label: "Aguardando", color: "#3FA7A0", bg: "rgba(63,167,160,.12)" },
-    CONFIRMED: { label: "Confirmado", color: "#2E8079", bg: "rgba(46,128,121,.12)" },
-    OFFSET: { label: "Abatido", color: "#A79C89", bg: "rgba(167,156,137,.12)" },
-    EXTERNAL_PAID: { label: "Pago (ext.)", color: "#2E8079", bg: "rgba(46,128,121,.12)" },
+    PENDING: { label: "Pendente", color: "var(--amber-deep)", bg: "var(--amber-tint)" },
+    AWAITING_CONFIRMATION: { label: "Aguardando", color: "var(--teal)", bg: "var(--teal-tint)" },
+    CONFIRMED: { label: "Confirmado", color: "var(--teal-deep)", bg: "var(--teal-tint)" },
+    OFFSET: { label: "Abatido", color: "var(--ink-faint)", bg: "var(--ink-tint)" },
+    EXTERNAL_PAID: { label: "Pago (ext.)", color: "var(--teal-deep)", bg: "var(--teal-tint)" },
   };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -282,7 +282,7 @@ function ModalBackdrop({ onClose, children }: { onClose: () => void; children: R
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(42,36,27,.45)",
+        background: "var(--overlay)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -327,7 +327,7 @@ function ModalCard({
         padding: 28,
         width: "100%",
         maxWidth,
-        boxShadow: "0 24px 60px -16px rgba(40,30,10,.3)",
+        boxShadow: "var(--shadow-modal)",
         maxHeight: "90vh",
         overflowY: "auto",
       }}
@@ -377,8 +377,8 @@ function ErrorBanner({ msg }: { msg: string }) {
   return (
     <div
       style={{
-        background: "rgba(194,96,63,.1)",
-        border: "1px solid rgba(194,96,63,.3)",
+        background: "var(--coral-tint)",
+        border: "1px solid var(--coral-line)",
         borderRadius: 10,
         padding: "10px 14px",
         fontSize: 13.5,
@@ -502,7 +502,7 @@ function CategorySelect({
               style={{
                 flex: 1,
                 background: "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 border: "none",
                 borderRadius: 9,
                 padding: "8px 12px",
@@ -656,7 +656,7 @@ function CreateAccountModal({
                   cursor: "pointer",
                   background: type === t ? "var(--surface)" : "transparent",
                   color: type === t ? "var(--ink)" : "var(--ink-soft)",
-                  boxShadow: type === t ? "0 1px 3px rgba(40,30,10,.12)" : "none",
+                  boxShadow: type === t ? "var(--shadow-raised)" : "none",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -766,8 +766,8 @@ function CreateAccountModal({
                 alignItems: "center",
                 gap: 10,
                 padding: "12px 14px",
-                background: "rgba(232,162,61,.08)",
-                border: "1px solid rgba(232,162,61,.25)",
+                background: "var(--amber-wash)",
+                border: "1px solid var(--amber-line)",
                 borderRadius: 11,
                 cursor: "pointer",
                 fontSize: 13.5,
@@ -917,7 +917,7 @@ function CreateAccountModal({
               style={{
                 flex: 1,
                 background: createMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 fontFamily: "var(--font-body)",
                 fontWeight: 680,
                 fontSize: 14,
@@ -1063,7 +1063,7 @@ function EditAccountModal({
                   cursor: "pointer",
                   background: type === t ? "var(--surface)" : "transparent",
                   color: type === t ? "var(--ink)" : "var(--ink-soft)",
-                  boxShadow: type === t ? "0 1px 3px rgba(40,30,10,.12)" : "none",
+                  boxShadow: type === t ? "var(--shadow-raised)" : "none",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -1261,8 +1261,8 @@ function EditAccountModal({
                 alignItems: "center",
                 gap: 10,
                 padding: "12px 14px",
-                background: "rgba(232,162,61,.08)",
-                border: "1px solid rgba(232,162,61,.25)",
+                background: "var(--amber-wash)",
+                border: "1px solid var(--amber-line)",
                 borderRadius: 11,
                 cursor: "pointer",
                 fontSize: 13.5,
@@ -1304,7 +1304,7 @@ function EditAccountModal({
               style={{
                 flex: 1,
                 background: updateMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 fontFamily: "var(--font-body)",
                 fontWeight: 680,
                 fontSize: 14,
@@ -1420,8 +1420,8 @@ function AccountDetailModal({
         {confirmDelete && (
           <div
             style={{
-              background: "rgba(194,96,63,.1)",
-              border: "1px solid rgba(194,96,63,.3)",
+              background: "var(--coral-tint)",
+              border: "1px solid var(--coral-line)",
               borderRadius: 10,
               padding: "10px 14px",
               fontSize: 13.5,
@@ -1525,7 +1525,7 @@ function AccountDetailModal({
                 type="button"
                 onClick={() => setShowEdit(true)}
                 style={{
-                  background: "rgba(232,162,61,.12)",
+                  background: "var(--amber-tint)",
                   color: "var(--amber-deep)",
                   border: "none",
                   borderRadius: 9,
@@ -1545,7 +1545,7 @@ function AccountDetailModal({
                 disabled={markPaidMutation.isPending}
                 onClick={() => markPaidMutation.mutate({ id: account.id })}
                 style={{
-                  background: "rgba(63,167,160,.15)",
+                  background: "var(--teal-tint)",
                   color: "var(--teal-deep)",
                   border: "none",
                   borderRadius: 9,
@@ -1565,9 +1565,9 @@ function AccountDetailModal({
                 disabled={unmarkPaidMutation.isPending}
                 onClick={() => unmarkPaidMutation.mutate({ id: account.id })}
                 style={{
-                  background: "rgba(63,167,160,.1)",
+                  background: "var(--teal-tint)",
                   color: "var(--teal-deep)",
-                  border: "1.5px solid rgba(63,167,160,.3)",
+                  border: "1.5px solid var(--teal-line)",
                   borderRadius: 9,
                   padding: "8px 14px",
                   fontSize: 13.5,
@@ -1585,7 +1585,7 @@ function AccountDetailModal({
                 disabled={deferMutation.isPending}
                 onClick={handleDefer}
                 style={{
-                  background: "rgba(232,162,61,.14)",
+                  background: "var(--amber-tint)",
                   color: "var(--amber-deep)",
                   border: "none",
                   borderRadius: 9,
@@ -1604,9 +1604,9 @@ function AccountDetailModal({
               disabled={deleteMutation.isPending}
               onClick={handleDelete}
               style={{
-                background: confirmDelete ? "rgba(194,96,63,.15)" : "transparent",
+                background: confirmDelete ? "var(--coral-tint)" : "transparent",
                 color: "var(--coral)",
-                border: "1.5px solid rgba(194,96,63,.3)",
+                border: "1.5px solid var(--coral-line)",
                 borderRadius: 9,
                 padding: "8px 14px",
                 fontSize: 13.5,
@@ -1764,7 +1764,7 @@ function AccountsTab({ group, isReadOnly }: { group: Group; isReadOnly: boolean 
               alignItems: "center",
               gap: 6,
               background: "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               border: "none",
               padding: "8px 15px",
               fontSize: 13.5,
@@ -1924,7 +1924,7 @@ function MarkTransferPaidModal({
             disabled={isPending}
             style={{
               background: isPending ? "var(--amber-soft)" : "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               fontFamily: "var(--font-body)",
               fontWeight: 680,
               fontSize: 14,
@@ -2033,7 +2033,7 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                 cursor: "pointer",
                 background: filterDir === d ? "var(--surface)" : "transparent",
                 color: filterDir === d ? "var(--ink)" : "var(--ink-soft)",
-                boxShadow: filterDir === d ? "0 1px 3px rgba(40,30,10,.1)" : "none",
+                boxShadow: filterDir === d ? "var(--shadow-raised)" : "none",
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 5,
@@ -2124,7 +2124,7 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                 display: "grid",
                 placeItems: "center",
                 color: isSent ? "var(--coral)" : "var(--teal-deep)",
-                background: isSent ? "rgba(194,96,63,.1)" : "rgba(63,167,160,.1)",
+                background: isSent ? "var(--coral-tint)" : "var(--teal-tint)",
                 flexShrink: 0,
               }}
             >
@@ -2189,7 +2189,7 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                 disabled={markPaidMutation.isPending}
                 onClick={() => setPayingTransfer(t)}
                 style={{
-                  background: "rgba(232,162,61,.14)",
+                  background: "var(--amber-tint)",
                   color: "var(--amber-deep)",
                   border: "none",
                   borderRadius: 8,
@@ -2213,7 +2213,7 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                   confirmMutation.mutate({ id: t.id });
                 }}
                 style={{
-                  background: "rgba(63,167,160,.15)",
+                  background: "var(--teal-tint)",
                   color: "var(--teal-deep)",
                   border: "none",
                   borderRadius: 8,
@@ -2237,7 +2237,7 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                   confirmMutation.mutate({ id: t.id });
                 }}
                 style={{
-                  background: "rgba(63,167,160,.15)",
+                  background: "var(--teal-tint)",
                   color: "var(--teal-deep)",
                   border: "none",
                   borderRadius: 8,
@@ -2361,7 +2361,7 @@ function InviteModal({ groupId, onClose }: { groupId: string; onClose: () => voi
               disabled={isPending}
               style={{
                 background: isPending ? "var(--amber-soft)" : "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 fontFamily: "var(--font-body)",
                 fontWeight: 680,
                 fontSize: 14,
@@ -2442,7 +2442,7 @@ function AddExternalModal({ groupId, onClose }: { groupId: string; onClose: () =
             disabled={addMutation.isPending}
             style={{
               background: addMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               fontFamily: "var(--font-body)",
               fontWeight: 680,
               fontSize: 14,
@@ -2586,7 +2586,7 @@ function EditGroupModal({
               style={{
                 flex: 1,
                 background: updateMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 fontFamily: "var(--font-body)",
                 fontWeight: 680,
                 fontSize: 14,
@@ -2657,7 +2657,7 @@ function MembersTab({
               onClick={() => setShowInvite(true)}
               style={{
                 background: "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 border: "none",
                 borderRadius: 9,
                 padding: "7px 13px",
@@ -2716,7 +2716,7 @@ function MembersTab({
                   height: 36,
                   borderRadius: "50%",
                   background: isExternal ? "var(--surface-2)" : "var(--amber)",
-                  color: isExternal ? "var(--ink-faint)" : "#3a2a08",
+                  color: isExternal ? "var(--ink-faint)" : "var(--on-amber)",
                   display: "grid",
                   placeItems: "center",
                   fontWeight: 700,
@@ -2769,7 +2769,7 @@ function MembersTab({
                       fontWeight: 650,
                       padding: "2px 8px",
                       borderRadius: 6,
-                      background: "rgba(63,167,160,.14)",
+                      background: "var(--teal-tint)",
                       color: "var(--teal-deep)",
                     }}
                   >
@@ -2783,7 +2783,7 @@ function MembersTab({
                       fontWeight: 650,
                       padding: "2px 8px",
                       borderRadius: 6,
-                      background: "rgba(232,162,61,.14)",
+                      background: "var(--amber-tint)",
                       color: "var(--amber-deep)",
                     }}
                   >
@@ -3101,7 +3101,7 @@ function CategoryBudgetsSection({
                     }}
                     style={{
                       background: "var(--amber)",
-                      color: "#3a2a08",
+                      color: "var(--on-amber)",
                       border: "none",
                       borderRadius: 9,
                       padding: "6px 12px",
@@ -3451,9 +3451,9 @@ function PreviewTab({ group }: { group: Group }) {
                     }}
                     style={{
                       width: "100%",
-                      background: "rgba(63,167,160,.12)",
+                      background: "var(--teal-tint)",
                       color: "var(--teal-deep)",
-                      border: "1px solid rgba(63,167,160,.3)",
+                      border: "1px solid var(--teal-line)",
                       borderRadius: 11,
                       padding: "11px 16px",
                       fontSize: 14,
@@ -3495,7 +3495,7 @@ function PreviewTab({ group }: { group: Group }) {
                         style={{
                           flex: 1,
                           background: settleMutation.isPending ? "var(--surface-2)" : "var(--teal)",
-                          color: settleMutation.isPending ? "var(--ink-faint)" : "#fff",
+                          color: settleMutation.isPending ? "var(--ink-faint)" : "var(--on-accent)",
                           border: "none",
                           borderRadius: 9,
                           padding: "9px 14px",
@@ -3574,7 +3574,7 @@ function PreviewTab({ group }: { group: Group }) {
                         fontWeight: 650,
                         padding: "3px 9px",
                         borderRadius: 7,
-                        background: "rgba(46,128,121,.12)",
+                        background: "var(--teal-tint)",
                         color: "var(--teal-deep)",
                         whiteSpace: "nowrap",
                         display: "inline-flex",
@@ -3612,7 +3612,7 @@ function PreviewTab({ group }: { group: Group }) {
                     style={{
                       background: "transparent",
                       color: "var(--coral)",
-                      border: "1px solid rgba(194,96,63,.3)",
+                      border: "1px solid var(--coral-line)",
                       borderRadius: 9,
                       padding: "8px 14px",
                       fontSize: 13,
@@ -3655,7 +3655,7 @@ function PreviewTab({ group }: { group: Group }) {
                           background: revertMutation.isPending
                             ? "var(--surface-2)"
                             : "var(--coral)",
-                          color: revertMutation.isPending ? "var(--ink-faint)" : "#fff",
+                          color: revertMutation.isPending ? "var(--ink-faint)" : "var(--on-accent)",
                           border: "none",
                           borderRadius: 9,
                           padding: "9px 14px",
@@ -3814,7 +3814,7 @@ function BalanceTab({ group, isAdmin }: { group: Group; isAdmin: boolean }) {
             }
             style={{
               background: closeMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               border: "none",
               borderRadius: 9,
               padding: "8px 16px",
@@ -3873,8 +3873,7 @@ function BalanceTab({ group, isAdmin }: { group: Group; isAdmin: boolean }) {
                     fontWeight: 650,
                     padding: "2px 8px",
                     borderRadius: 6,
-                    background:
-                      b.status === "CLOSED" ? "rgba(63,167,160,.12)" : "rgba(111,103,87,.1)",
+                    background: b.status === "CLOSED" ? "var(--teal-tint)" : "var(--ink-tint)",
                     color: b.status === "CLOSED" ? "var(--teal-deep)" : "var(--ink-faint)",
                   }}
                 >
@@ -3953,7 +3952,7 @@ export default function GroupPage() {
           onClick={() => router.push("/dashboard")}
           style={{
             background: "var(--amber)",
-            color: "#3a2a08",
+            color: "var(--on-amber)",
             border: "none",
             borderRadius: 10,
             padding: "10px 18px",
@@ -4039,8 +4038,8 @@ export default function GroupPage() {
                 onClick={() => closeMutation.mutate({ id: g.id })}
                 style={{
                   flex: 1,
-                  background: closeMutation.isPending ? "rgba(194,96,63,.5)" : "var(--coral)",
-                  color: "#fff",
+                  background: closeMutation.isPending ? "var(--coral-disabled)" : "var(--coral)",
+                  color: "var(--on-accent)",
                   fontFamily: "var(--font-body)",
                   fontWeight: 680,
                   fontSize: 14,
@@ -4094,8 +4093,10 @@ export default function GroupPage() {
                 onClick={() => reopenMutation.mutate({ id: g.id })}
                 style={{
                   flex: 1,
-                  background: reopenMutation.isPending ? "rgba(63,167,160,.5)" : "var(--teal-deep)",
-                  color: "#fff",
+                  background: reopenMutation.isPending
+                    ? "var(--teal-disabled)"
+                    : "var(--teal-deep)",
+                  color: "var(--on-accent)",
                   fontFamily: "var(--font-body)",
                   fontWeight: 680,
                   fontSize: 14,
@@ -4149,8 +4150,8 @@ export default function GroupPage() {
                 onClick={() => deleteMutation.mutate({ id: g.id })}
                 style={{
                   flex: 1,
-                  background: deleteMutation.isPending ? "rgba(194,96,63,.5)" : "var(--coral)",
-                  color: "#fff",
+                  background: deleteMutation.isPending ? "var(--coral-disabled)" : "var(--coral)",
+                  color: "var(--on-accent)",
                   fontFamily: "var(--font-body)",
                   fontWeight: 680,
                   fontSize: 14,
@@ -4206,7 +4207,7 @@ export default function GroupPage() {
                     fontWeight: 650,
                     padding: "3px 9px",
                     borderRadius: 7,
-                    background: "rgba(194,96,63,.1)",
+                    background: "var(--coral-tint)",
                     color: "var(--coral)",
                     flexShrink: 0,
                   }}
@@ -4271,7 +4272,7 @@ export default function GroupPage() {
                     style={{
                       background: "transparent",
                       color: "var(--coral)",
-                      border: "1.5px solid rgba(194,96,63,.4)",
+                      border: "1.5px solid var(--coral-line)",
                       borderRadius: 10,
                       padding: "8px 15px",
                       fontSize: 13,
@@ -4296,7 +4297,7 @@ export default function GroupPage() {
                   style={{
                     background: "transparent",
                     color: "var(--teal-deep)",
-                    border: "1.5px solid rgba(63,167,160,.4)",
+                    border: "1.5px solid var(--teal-line)",
                     borderRadius: 10,
                     padding: "8px 15px",
                     fontSize: 13,
@@ -4327,7 +4328,7 @@ export default function GroupPage() {
                     style={{
                       background: "transparent",
                       color: "var(--coral)",
-                      border: "1.5px solid rgba(194,96,63,.4)",
+                      border: "1.5px solid var(--coral-line)",
                       borderRadius: 10,
                       padding: "8px 15px",
                       fontSize: 13,
@@ -4349,8 +4350,8 @@ export default function GroupPage() {
           <div
             style={{
               padding: "10px 32px",
-              background: "rgba(194,96,63,.07)",
-              borderBottom: "1px solid rgba(194,96,63,.15)",
+              background: "var(--coral-tint)",
+              borderBottom: "1px solid var(--coral-line)",
               fontSize: 13.5,
               color: "var(--coral)",
               textAlign: "center",

@@ -54,11 +54,11 @@ const MONTH_NAMES = [
 ];
 
 const STATUS_CONFIG: Record<TransferStatus, { label: string; color: string; bg: string }> = {
-  PENDING: { label: "Pendente", color: "#C07F1E", bg: "rgba(232,162,61,.14)" },
-  AWAITING_CONFIRMATION: { label: "Aguardando", color: "#3FA7A0", bg: "rgba(63,167,160,.12)" },
-  CONFIRMED: { label: "Confirmado", color: "#2E8079", bg: "rgba(46,128,121,.12)" },
-  OFFSET: { label: "Abatido", color: "#A79C89", bg: "rgba(167,156,137,.12)" },
-  EXTERNAL_PAID: { label: "Pago (ext.)", color: "#2E8079", bg: "rgba(46,128,121,.12)" },
+  PENDING: { label: "Pendente", color: "var(--amber-deep)", bg: "var(--amber-tint)" },
+  AWAITING_CONFIRMATION: { label: "Aguardando", color: "var(--teal)", bg: "var(--teal-tint)" },
+  CONFIRMED: { label: "Confirmado", color: "var(--teal-deep)", bg: "var(--teal-tint)" },
+  OFFSET: { label: "Abatido", color: "var(--ink-faint)", bg: "var(--ink-tint)" },
+  EXTERNAL_PAID: { label: "Pago (ext.)", color: "var(--teal-deep)", bg: "var(--teal-tint)" },
 };
 
 function fmtAmount(v: number | string, currency = "BRL") {
@@ -91,7 +91,7 @@ function MarkPaidModal({
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(42,36,27,.45)",
+        background: "var(--overlay)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -113,7 +113,7 @@ function MarkPaidModal({
           padding: 28,
           width: "100%",
           maxWidth: "clamp(480px, 38vw, 640px)",
-          boxShadow: "0 24px 60px -16px rgba(40,30,10,.3)",
+          boxShadow: "var(--shadow-modal)",
         }}
       >
         <div
@@ -192,7 +192,7 @@ function MarkPaidModal({
             disabled={isPending}
             style={{
               background: isPending ? "var(--amber-soft)" : "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               fontFamily: "var(--font-body)",
               fontWeight: 680,
               fontSize: 14,
@@ -296,7 +296,7 @@ export default function RepassesPage() {
               <span
                 style={{
                   background: "var(--coral)",
-                  color: "#fff",
+                  color: "var(--on-accent)",
                   fontSize: 12,
                   fontWeight: 700,
                   minWidth: 22,
@@ -343,7 +343,7 @@ export default function RepassesPage() {
                   cursor: "pointer",
                   background: filterDir === d ? "var(--surface)" : "transparent",
                   color: filterDir === d ? "var(--ink)" : "var(--ink-soft)",
-                  boxShadow: filterDir === d ? "0 1px 3px rgba(40,30,10,.1)" : "none",
+                  boxShadow: filterDir === d ? "var(--shadow-raised)" : "none",
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 5,
@@ -382,8 +382,8 @@ export default function RepassesPage() {
         {error && (
           <div
             style={{
-              background: "rgba(194,96,63,.1)",
-              border: "1px solid rgba(194,96,63,.3)",
+              background: "var(--coral-tint)",
+              border: "1px solid var(--coral-line)",
               borderRadius: 10,
               padding: "10px 14px",
               fontSize: 13.5,
@@ -454,7 +454,7 @@ export default function RepassesPage() {
                       display: "grid",
                       placeItems: "center",
                       color: isSent ? "var(--coral)" : "var(--teal-deep)",
-                      background: isSent ? "rgba(194,96,63,.1)" : "rgba(63,167,160,.1)",
+                      background: isSent ? "var(--coral-tint)" : "var(--teal-tint)",
                       flexShrink: 0,
                     }}
                   >
@@ -538,7 +538,7 @@ export default function RepassesPage() {
                         setPayingTransfer(t);
                       }}
                       style={{
-                        background: "rgba(232,162,61,.14)",
+                        background: "var(--amber-tint)",
                         color: "var(--amber-deep)",
                         border: "none",
                         borderRadius: 9,
@@ -563,7 +563,7 @@ export default function RepassesPage() {
                         confirmMutation.mutate({ id: t.id });
                       }}
                       style={{
-                        background: "rgba(63,167,160,.15)",
+                        background: "var(--teal-tint)",
                         color: "var(--teal-deep)",
                         border: "none",
                         borderRadius: 9,
@@ -588,7 +588,7 @@ export default function RepassesPage() {
                         confirmMutation.mutate({ id: t.id });
                       }}
                       style={{
-                        background: "rgba(63,167,160,.15)",
+                        background: "var(--teal-tint)",
                         color: "var(--teal-deep)",
                         border: "none",
                         borderRadius: 9,

@@ -116,8 +116,8 @@ export default function ProfilePage() {
   };
 
   const feedbackStyle = (type: "success" | "error"): React.CSSProperties => ({
-    background: type === "success" ? "rgba(63,167,160,.12)" : "rgba(194,96,63,.1)",
-    border: `1px solid ${type === "success" ? "rgba(63,167,160,.3)" : "rgba(194,96,63,.3)"}`,
+    background: type === "success" ? "var(--teal-tint)" : "var(--coral-tint)",
+    border: `1px solid ${type === "success" ? "var(--teal-line)" : "var(--coral-line)"}`,
     borderRadius: 10,
     padding: "10px 14px",
     fontSize: 13.5,
@@ -255,7 +255,7 @@ export default function ProfilePage() {
                 disabled={updateMutation.isPending}
                 style={{
                   background: updateMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-                  color: "#3a2a08",
+                  color: "var(--on-amber)",
                   border: "none",
                   borderRadius: 11,
                   padding: "10px 22px",
@@ -340,8 +340,8 @@ export default function ProfilePage() {
               type="submit"
               disabled={changePwMutation.isPending}
               style={{
-                background: changePwMutation.isPending ? "rgba(46,128,121,.5)" : "var(--teal)",
-                color: "#fff",
+                background: changePwMutation.isPending ? "var(--teal-disabled)" : "var(--teal)",
+                color: "var(--on-accent)",
                 border: "none",
                 borderRadius: 11,
                 padding: "10px 22px",

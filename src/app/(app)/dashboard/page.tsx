@@ -280,8 +280,8 @@ function GroupDeferredWidget({ groupId, groupName }: { groupId: string; groupNam
             alignItems: "center",
             gap: 10,
             padding: "10px 14px",
-            background: "rgba(232,162,61,.07)",
-            border: "1px solid rgba(232,162,61,.22)",
+            background: "var(--amber-wash)",
+            border: "1px solid var(--amber-line)",
             borderRadius: 12,
             textDecoration: "none",
             marginBottom: 6,
@@ -353,7 +353,7 @@ function GroupCard({ group }: { group: Group }) {
         textDecoration: "none",
         cursor: "pointer",
         transition: "transform .15s, box-shadow .15s, border-color .15s",
-        boxShadow: hovered ? "0 8px 24px -12px rgba(40,30,10,.22)" : "0 1px 0 rgba(40,30,10,.03)",
+        boxShadow: hovered ? "var(--shadow-card-hover)" : "var(--shadow-card)",
         transform: hovered ? "translateY(-2px)" : "none",
       }}
     >
@@ -390,7 +390,7 @@ function GroupCard({ group }: { group: Group }) {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                background: group.type === "HOME" ? "rgba(63,167,160,.16)" : "rgba(232,162,61,.14)",
+                background: group.type === "HOME" ? "var(--teal-tint)" : "var(--amber-tint)",
                 color: group.type === "HOME" ? "var(--teal-deep)" : "var(--amber-deep)",
                 fontSize: 11.5,
                 fontWeight: 650,
@@ -488,7 +488,7 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(42,36,27,.45)",
+        background: "var(--overlay)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -506,7 +506,7 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
           padding: 28,
           width: "100%",
           maxWidth: "clamp(480px, 38vw, 640px)",
-          boxShadow: "0 24px 60px -16px rgba(40,30,10,.3)",
+          boxShadow: "var(--shadow-modal)",
         }}
       >
         <h2
@@ -525,8 +525,8 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
         {error && (
           <div
             style={{
-              background: "rgba(194,96,63,.1)",
-              border: "1px solid rgba(194,96,63,.3)",
+              background: "var(--coral-tint)",
+              border: "1px solid var(--coral-line)",
               borderRadius: 10,
               padding: "10px 14px",
               fontSize: 13.5,
@@ -564,7 +564,7 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
                   cursor: "pointer",
                   background: groupType === t ? "var(--surface)" : "transparent",
                   color: groupType === t ? "var(--ink)" : "var(--ink-soft)",
-                  boxShadow: groupType === t ? "0 1px 3px rgba(40,30,10,.12)" : "none",
+                  boxShadow: groupType === t ? "var(--shadow-raised)" : "none",
                   transition: "background .15s, color .15s, box-shadow .15s",
                   display: "inline-flex",
                   alignItems: "center",
@@ -655,7 +655,7 @@ function CreateGroupModal({ onClose }: { onClose: () => void }) {
               style={{
                 flex: 1,
                 background: createMutation.isPending ? "var(--amber-soft)" : "var(--amber)",
-                color: "#3a2a08",
+                color: "var(--on-amber)",
                 fontFamily: "var(--font-body)",
                 fontWeight: 680,
                 fontSize: 14,
@@ -778,7 +778,7 @@ function DashboardContent() {
             alignItems: "center",
             gap: 7,
             background: "var(--amber)",
-            color: "#3a2a08",
+            color: "var(--on-amber)",
             border: "none",
             padding: "10px 17px",
             fontSize: 14,
@@ -787,7 +787,7 @@ function DashboardContent() {
             cursor: "pointer",
             fontFamily: "var(--font-body)",
             whiteSpace: "nowrap",
-            boxShadow: "0 1px 0 rgba(120,80,10,.15)",
+            boxShadow: "var(--shadow-button)",
           }}
         >
           <IconPlus size={15} /> Novo grupo
@@ -838,7 +838,7 @@ function DashboardContent() {
                       gap: 10,
                       padding: "12px 16px",
                       background: "var(--surface)",
-                      border: `1px solid ${isSent ? "rgba(194,96,63,.25)" : "rgba(232,162,61,.25)"}`,
+                      border: `1px solid ${isSent ? "var(--coral-line)" : "var(--amber-line)"}`,
                       borderRadius: 13,
                       textDecoration: "none",
                     }}
@@ -851,7 +851,7 @@ function DashboardContent() {
                         display: "grid",
                         placeItems: "center",
                         color: isSent ? "var(--coral)" : "var(--amber-deep)",
-                        background: isSent ? "rgba(194,96,63,.1)" : "rgba(232,162,61,.12)",
+                        background: isSent ? "var(--coral-tint)" : "var(--amber-tint)",
                         flexShrink: 0,
                       }}
                     >
@@ -968,7 +968,7 @@ function DashboardContent() {
                 onClick={() => setShowCreate(true)}
                 style={{
                   background: "var(--amber)",
-                  color: "#3a2a08",
+                  color: "var(--on-amber)",
                   border: "none",
                   padding: "10px 20px",
                   fontSize: 14,

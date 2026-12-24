@@ -68,14 +68,14 @@ export default function Home() {
             href="/login"
             style={{
               background: "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               fontWeight: 700,
               fontSize: 15,
               fontFamily: "var(--font-body)",
               padding: "12px 24px",
               borderRadius: 12,
               textDecoration: "none",
-              boxShadow: "0 1px 0 rgba(120,80,10,.18)",
+              boxShadow: "var(--shadow-button)",
             }}
           >
             Entrar

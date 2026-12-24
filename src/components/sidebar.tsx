@@ -55,7 +55,7 @@ function NavItem({
         textDecoration: "none",
         fontSize: sub ? 13.5 : 14.5,
         fontWeight: active ? 700 : 560,
-        boxShadow: active ? "0 1px 3px rgba(40,30,10,.10)" : "none",
+        boxShadow: active ? "var(--shadow-raised)" : "none",
         transition: "background .12s",
       }}
     >
@@ -65,7 +65,7 @@ function NavItem({
         <span
           style={{
             background: "var(--coral)",
-            color: "#fff",
+            color: "var(--on-accent)",
             fontSize: 11,
             fontWeight: 700,
             minWidth: 18,
@@ -128,7 +128,7 @@ function BottomNavItem({
             top: 4,
             right: "calc(50% - 18px)",
             background: "var(--coral)",
-            color: "#fff",
+            color: "var(--on-accent)",
             fontSize: 10,
             fontWeight: 700,
             minWidth: 16,
@@ -161,7 +161,7 @@ function UserInitials({ name }: { name: string }) {
         height: 36,
         borderRadius: "50%",
         background: "var(--amber)",
-        color: "#3a2a08",
+        color: "var(--on-amber)",
         display: "grid",
         placeItems: "center",
         fontFamily: "var(--font-display)",
@@ -410,7 +410,7 @@ export function BottomNav() {
             position: "fixed",
             inset: 0,
             zIndex: 40,
-            background: "rgba(42,36,27,.45)",
+            background: "var(--overlay)",
             backdropFilter: "blur(2px)",
           }}
         >

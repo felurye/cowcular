@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #FBF7F0;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #F6F1E8;
-  --color-surface-2: #EFE8DB;
-  --color-line: #EBE3D6;
-  --color-line-strong: #998A6E;
-  --color-ink: #2A241B;
-  --color-ink-soft: #6F6757;
-  --color-ink-faint: #766E60;
-  --color-amber: #E8A23D;
-  --color-amber-deep: #C07F1E;
-  --color-amber-soft: #F2CB86;
-  --color-teal: #3FA7A0;
-  --color-teal-deep: #2E8079;
-  --color-coral: #C2603F;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --color-amber-soft: var(--amber-soft);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-muted: var(--teal-muted);
+  --color-coral: var(--coral);
+  --color-on-amber: var(--on-amber);
+  --color-on-accent: var(--on-accent);
 }
 
 :root {
   --bg: #FBF7F0;
-  --bg-blur: rgba(251, 247, 240, 0.82);
+  --bg-blur: rgba(251, 247, 240, 0.82); /* --bg a 82%; color-mix amarela com o blur */
   --surface: #ffffff;
   --surface-alt: #F6F1E8;
   --surface-2: #EFE8DB;
@@ -34,7 +37,32 @@
   --amber-soft: #F2CB86;
   --teal: #3FA7A0;
   --teal-deep: #2E8079;
+  --teal-muted: #5A8B85;
   --coral: #C2603F;
+
+  /* Texto e ícones sobre fundo colorido */
+  --on-amber: #3A2A08;
+  --on-accent: #ffffff;
+
+  /* Derivadas: tint = fundo de selo e botão suave, wash = fundo de área, line = borda */
+  --amber-wash: color-mix(in srgb, var(--amber) 7%, transparent);
+  --amber-tint: color-mix(in srgb, var(--amber) 14%, transparent);
+  --amber-line: color-mix(in srgb, var(--amber) 25%, transparent);
+  --teal-tint: color-mix(in srgb, var(--teal) 14%, transparent);
+  --teal-line: color-mix(in srgb, var(--teal) 30%, transparent);
+  --teal-disabled: color-mix(in srgb, var(--teal) 50%, transparent);
+  --coral-tint: color-mix(in srgb, var(--coral) 10%, transparent);
+  --coral-line: color-mix(in srgb, var(--coral) 30%, transparent);
+  --coral-disabled: color-mix(in srgb, var(--coral) 50%, transparent);
+  --ink-tint: color-mix(in srgb, var(--ink-soft) 10%, transparent);
+  --overlay: color-mix(in srgb, var(--ink) 45%, transparent);
+
+  --shadow-button: 0 1px 0 rgba(120, 80, 10, 0.15);
+  --shadow-raised: 0 1px 3px rgba(40, 30, 10, 0.12);
+  --shadow-card: 0 1px 0 rgba(40, 30, 10, 0.03);
+  --shadow-card-hover: 0 8px 24px -12px rgba(40, 30, 10, 0.22);
+  --shadow-panel: 0 2px 12px -4px rgba(40, 30, 10, 0.08);
+  --shadow-modal: 0 24px 60px -16px rgba(40, 30, 10, 0.3);
 
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.3, 0, 1, 1);
@@ -103,7 +131,7 @@ img[data-nimg="1"] {
 }
 
 ::selection {
-  background: rgba(232, 162, 61, 0.3);
+  background: color-mix(in srgb, var(--amber) 30%, transparent);
 }
 
 /* ─── Responsive layout ──────────────────────────────────────────────────── */

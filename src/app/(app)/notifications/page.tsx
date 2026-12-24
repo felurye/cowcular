@@ -162,7 +162,7 @@ export default function NotificationsPage() {
             <span
               style={{
                 background: "var(--coral)",
-                color: "#fff",
+                color: "var(--on-accent)",
                 fontSize: 12,
                 fontWeight: 700,
                 minWidth: 22,
@@ -248,8 +248,8 @@ export default function NotificationsPage() {
                     alignItems: "center",
                     gap: 14,
                     padding: "14px 18px",
-                    background: n.read ? "var(--surface)" : "rgba(232,162,61,.07)",
-                    border: `1px solid ${n.read ? "var(--line)" : "rgba(232,162,61,.22)"}`,
+                    background: n.read ? "var(--surface)" : "var(--amber-wash)",
+                    border: `1px solid ${n.read ? "var(--line)" : "var(--amber-line)"}`,
                     borderRadius: 14,
                     textAlign: "left",
                     cursor: "pointer",
@@ -263,7 +263,7 @@ export default function NotificationsPage() {
                       width: 40,
                       height: 40,
                       borderRadius: 11,
-                      background: n.read ? "var(--surface-2)" : "rgba(232,162,61,.14)",
+                      background: n.read ? "var(--surface-2)" : "var(--amber-tint)",
                       display: "grid",
                       placeItems: "center",
                       color: n.read ? "var(--ink-soft)" : "var(--amber-deep)",

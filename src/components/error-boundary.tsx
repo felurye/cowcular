@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<Props, State> {
               justifyContent: "center",
               height: "100%",
               gap: "12px",
-              color: "var(--text-muted, #888)",
+              color: "var(--ink-soft)",
             }}
           >
             <span style={{ fontSize: "2rem" }}>!</span>
@@ -45,7 +45,7 @@ export class ErrorBoundary extends Component<Props, State> {
               style={{
                 padding: "6px 16px",
                 borderRadius: "6px",
-                border: "1px solid var(--border, #ccc)",
+                border: "1px solid var(--line-strong)",
                 background: "transparent",
                 cursor: "pointer",
               }}

@@ -119,7 +119,7 @@ export default function RegisterPage() {
             border: "1px solid var(--line)",
             borderRadius: 18,
             padding: 28,
-            boxShadow: "0 2px 12px -4px rgba(40,30,10,.08)",
+            boxShadow: "var(--shadow-panel)",
           }}
         >
           <div
@@ -151,7 +151,7 @@ export default function RegisterPage() {
             style={{
               display: "block",
               background: "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               fontWeight: 680,
               fontSize: 14.5,
               borderRadius: 11,
@@ -209,7 +209,7 @@ export default function RegisterPage() {
           border: "1px solid var(--line)",
           borderRadius: 18,
           padding: 28,
-          boxShadow: "0 2px 12px -4px rgba(40,30,10,.08)",
+          boxShadow: "var(--shadow-panel)",
         }}
       >
         <h1
@@ -228,8 +228,8 @@ export default function RegisterPage() {
         {error && (
           <div
             style={{
-              background: "rgba(194,96,63,.1)",
-              border: "1px solid rgba(194,96,63,.3)",
+              background: "var(--coral-tint)",
+              border: "1px solid var(--coral-line)",
               borderRadius: 10,
               padding: "10px 14px",
               fontSize: 13.5,
@@ -322,7 +322,7 @@ export default function RegisterPage() {
             disabled={loading}
             style={{
               background: loading ? "var(--amber-soft)" : "var(--amber)",
-              color: "#3a2a08",
+              color: "var(--on-amber)",
               fontFamily: "var(--font-body)",
               fontWeight: 680,
               fontSize: 14.5,
