@@ -31,7 +31,7 @@ Grupo de longa duração para despesas domésticas recorrentes.
 
 **Características exclusivas do Lar:**
 
-- Fechamento mensal (manual pelo admin).
+- Fechamento mensal (manual pelo admin ou automático).
 - Divisão padrão persistente entre membros (sobrescrita por conta individualmente).
 - Suporte a contas recorrentes e parceladas.
 - Balanço mensal com histórico contínuo.
@@ -202,8 +202,9 @@ O sistema calcula automaticamente os repasses devidos ao registrar uma conta com
 ### 4.8 Fechamento Mensal (exclusivo do Lar)
 
 - Configurado por Lar, independente de outros Lares do usuário.
-- O fechamento é sempre **manual**: admin aprova o fechamento; mês fica "em aberto" sem bloquear operações.
-- A virada do mês não fecha o mês automaticamente - apenas gera as ocorrências do mês seguinte das contas recorrentes e parceladas (ver 4.5).
+- No modo **manual**, o admin aprova o fechamento; o mês fica "em aberto" sem bloquear operações.
+- No modo **automático**, um job diário fecha os meses já terminados que não têm contas em aberto. Se restar alguma, o mês espera e fecha no dia seguinte à quitação ou ao adiamento da última. Meses sem contas são ignorados, e meses anteriores a dezembro de 2026 não são fechados retroativamente.
+- A geração de ocorrências é independente do fechamento: a virada do mês gera as ocorrências do mês seguinte das contas recorrentes e parceladas (ver 4.5).
 - Edições pós-fechamento são permitidas com alerta de confirmação.
 - **Balanço gerado inclui:**
   - Total gasto por categoria (Lar e individual).
