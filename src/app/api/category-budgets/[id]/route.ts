@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -50,13 +51,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
   if (!budget) return NextResponse.json({ error: "Orçamento não encontrado" }, { status: 404 });
 
-  const { data: member } = await supabaseAdmin
-    .from("group_members")
-    .select("id")
-    .eq("group_id", budget.group_id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (!member) return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
+  if (!(await isActiveMember(budget.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   const check = await isGroupOpenForBudget(budget.group_id, budget.month, budget.year);
   if (!check.ok) return NextResponse.json({ error: check.reason }, { status: 422 });
@@ -89,13 +85,8 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
 
   if (!budget) return NextResponse.json({ error: "Orçamento não encontrado" }, { status: 404 });
 
-  const { data: member } = await supabaseAdmin
-    .from("group_members")
-    .select("id")
-    .eq("group_id", budget.group_id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (!member) return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
+  if (!(await isActiveMember(budget.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   const check = await isGroupOpenForBudget(budget.group_id, budget.month, budget.year);
   if (!check.ok) return NextResponse.json({ error: check.reason }, { status: 422 });

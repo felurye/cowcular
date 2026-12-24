@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { allMembersOfGroup, isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -49,6 +50,8 @@ export async function GET(request: Request) {
   if (!user) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
 
   if (!groupId) return NextResponse.json({ error: "groupId obrigatório" }, { status: 400 });
+  if (!(await isActiveMember(groupId, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   let query = supabaseAdmin
     .from("accounts")
@@ -85,6 +88,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: parsed.error.errors[0].message }, { status: 400 });
   }
   const body = parsed.data;
+
+  if (!(await isActiveMember(body.groupId, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
+
+  const memberIds = [body.paidByMemberId, ...(body.splits ?? []).map((s) => s.memberId)];
+  if (!(await allMembersOfGroup(body.groupId, memberIds))) {
+    return NextResponse.json({ error: "Participante não pertence ao grupo" }, { status: 400 });
+  }
 
   // Recorrente com "iniciar com valor zero" (M-02): nasce com amount 0,
   // aguardando o preenchimento do valor mês a mês

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -13,6 +14,8 @@ export async function GET(request: Request) {
   if (!user) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
 
   if (!groupId) return NextResponse.json({ error: "groupId obrigatório" }, { status: 400 });
+  if (!(await isActiveMember(groupId, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   const { data, error } = await supabaseAdmin
     .from("monthly_balances")

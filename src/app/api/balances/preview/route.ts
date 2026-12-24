@@ -7,6 +7,7 @@ import {
   getMemberName,
   type TransferInput,
 } from "@/lib/balance-utils";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -23,6 +24,8 @@ export async function GET(request: Request) {
   if (!user) return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
 
   if (!groupId) return NextResponse.json({ error: "groupId obrigatório" }, { status: 400 });
+  if (!(await isActiveMember(groupId, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   let query = supabaseAdmin
     .from("accounts")

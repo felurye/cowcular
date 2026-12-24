@@ -2098,6 +2098,8 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
       )}
       {filtered.map((t) => {
         const isSent = t.from_member.user_id === userId;
+        // Só quem recebe confirma; por participante externo, qualquer membro
+        const canConfirm = !isSent && (t.to_member.user_id === userId || !t.to_member.user_id);
         const cfg = TRANSFER_STATUS_CONFIG[t.status];
         const otherMember = isSent ? t.to_member : t.from_member;
 
@@ -2202,7 +2204,7 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                 Marcar pago
               </button>
             )}
-            {!isSent && t.status === "PENDING" && (
+            {canConfirm && t.status === "PENDING" && (
               <button
                 type="button"
                 disabled={confirmMutation.isPending}
@@ -2226,7 +2228,7 @@ function TransfersTab({ group, userId }: { group: Group; userId: string | undefi
                 Marcar pago
               </button>
             )}
-            {!isSent && t.status === "AWAITING_CONFIRMATION" && (
+            {canConfirm && t.status === "AWAITING_CONFIRMATION" && (
               <button
                 type="button"
                 disabled={confirmMutation.isPending}

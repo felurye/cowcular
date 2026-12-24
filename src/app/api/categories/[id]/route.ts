@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -23,14 +24,8 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
       { status: 403 },
     );
 
-  const { data: member } = await supabaseAdmin
-    .from("group_members")
-    .select("id")
-    .eq("group_id", category.group_id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (!member) return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
+  if (!(await isActiveMember(category.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   const { error } = await supabaseAdmin
     .from("categories")

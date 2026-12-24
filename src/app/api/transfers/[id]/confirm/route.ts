@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { canActForTransferSide } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -12,12 +13,23 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
 
   const { data: transfer } = await supabaseAdmin
     .from("transfers")
-    .select("from_member:group_members!from_member_id(user_id)")
+    .select(
+      "status, group_id, from_member:group_members!from_member_id(user_id), to_member:group_members!to_member_id(user_id)",
+    )
     .eq("id", id)
     .single();
 
-  const fromUserId = (transfer?.from_member as unknown as { user_id: string | null } | null)
-    ?.user_id;
+  if (!transfer) return NextResponse.json({ error: "Repasse não encontrado" }, { status: 404 });
+
+  const fromUserId = (transfer.from_member as unknown as { user_id: string | null }).user_id;
+  const toUserId = (transfer.to_member as unknown as { user_id: string | null }).user_id;
+
+  if (!(await canActForTransferSide(toUserId, transfer.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
+  // PENDING também vale: quem recebe pode dar o repasse como pago direto
+  if (!["PENDING", "AWAITING_CONFIRMATION"].includes(transfer.status)) {
+    return NextResponse.json({ error: "Este repasse já foi resolvido" }, { status: 409 });
+  }
 
   const { error } = await supabaseAdmin
     .from("transfers")

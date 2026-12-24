@@ -89,7 +89,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (error) return NextResponse.json({ error: error.message }, { status: 404 });
 
   const isMember = (data.members as Array<{ user_id: string | null; left_at: string | null }>).some(
-    (m) => m.user_id === user.id,
+    (m) => m.user_id === user.id && !m.left_at,
   );
   if (!isMember) return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
 

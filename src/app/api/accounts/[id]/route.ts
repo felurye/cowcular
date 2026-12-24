@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { allMembersOfGroup, isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -63,6 +64,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     .single();
 
   if (!account) return NextResponse.json({ error: "Conta não encontrada" }, { status: 404 });
+  if (!(await isActiveMember(account.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
   if (account.status !== "OPEN") {
     return NextResponse.json(
       { error: "Apenas contas abertas podem ser editadas." },
@@ -111,6 +114,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     splits?: Array<{ memberId: string; percentage: number }>;
     replicateToFuture?: boolean;
   };
+
+  const memberIds = (body.splits ?? []).map((s) => s.memberId);
+  if (body.paidByMemberId) memberIds.push(body.paidByMemberId);
+  if (!(await allMembersOfGroup(account.group_id, memberIds))) {
+    return NextResponse.json({ error: "Participante não pertence ao grupo" }, { status: 400 });
+  }
 
   const originalTitle = account.title;
 
@@ -241,11 +250,13 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
 
   const { data: account } = await supabaseAdmin
     .from("accounts")
-    .select("id, status")
+    .select("id, status, group_id")
     .eq("id", id)
     .single();
 
   if (!account) return NextResponse.json({ error: "Conta não encontrada" }, { status: 404 });
+  if (!(await isActiveMember(account.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
   if (account.status === "PAID" && !force) {
     return NextResponse.json({ error: "Conta já paga. Confirme a exclusão." }, { status: 409 });
   }

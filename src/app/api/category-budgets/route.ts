@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -42,13 +43,8 @@ export async function GET(request: Request) {
 
   if (!groupId) return NextResponse.json({ error: "groupId obrigatório" }, { status: 400 });
 
-  const { data: member } = await supabaseAdmin
-    .from("group_members")
-    .select("id")
-    .eq("group_id", groupId)
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (!member) return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
+  if (!(await isActiveMember(groupId, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   let query = supabaseAdmin
     .from("category_budgets")
@@ -86,13 +82,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Limite deve ser maior que zero" }, { status: 400 });
   }
 
-  const { data: member } = await supabaseAdmin
-    .from("group_members")
-    .select("id")
-    .eq("group_id", body.groupId)
-    .eq("user_id", user.id)
-    .maybeSingle();
-  if (!member) return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
+  if (!(await isActiveMember(body.groupId, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   const check = await isGroupOpenForBudget(body.groupId, body.month, body.year);
   if (!check.ok) return NextResponse.json({ error: check.reason }, { status: 422 });

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -19,6 +20,8 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
   if (fetchError || !account) {
     return NextResponse.json({ error: "Conta não encontrada" }, { status: 404 });
   }
+  if (!(await isActiveMember(account.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   if (account.status !== "PAID") {
     return NextResponse.json({ error: "Conta não está marcada como paga" }, { status: 409 });

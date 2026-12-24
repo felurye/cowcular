@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -21,6 +22,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (fetchError || !original) {
     return NextResponse.json({ error: "Conta não encontrada" }, { status: 404 });
   }
+  if (!(await isActiveMember(original.group_id, user.id)))
+    return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
   await supabaseAdmin.from("accounts").update({ status: "DEFERRED" }).eq("id", id);
 

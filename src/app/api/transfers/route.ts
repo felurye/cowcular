@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isActiveMember } from "@/lib/group-access";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -15,11 +16,8 @@ export async function GET(request: Request) {
   const memberIds: string[] = [];
 
   if (groupId) {
-    const { data: members } = await supabaseAdmin
-      .from("group_members")
-      .select("id")
-      .eq("group_id", groupId);
-    if (members) memberIds.push(...members.map((m) => m.id));
+    if (!(await isActiveMember(groupId, user.id)))
+      return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
   } else {
     const { data: members } = await supabaseAdmin
       .from("group_members")
@@ -28,7 +26,7 @@ export async function GET(request: Request) {
     if (members) memberIds.push(...members.map((m) => m.id));
   }
 
-  if (!memberIds.length) return NextResponse.json([]);
+  if (!groupId && !memberIds.length) return NextResponse.json([]);
 
   let query = supabaseAdmin
     .from("transfers")
