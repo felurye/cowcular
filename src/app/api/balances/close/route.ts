@@ -28,13 +28,15 @@ export async function POST(request: Request) {
   if (myMember?.role !== "ADMIN")
     return NextResponse.json({ error: "Sem permissão" }, { status: 403 });
 
+  const nextMonth = month === 12 ? 1 : month + 1;
+  const nextYear = month === 12 ? year + 1 : year;
   const { data: accounts } = await supabaseAdmin
     .from("accounts")
     .select("amount::float8, account_splits(member_id, amount_due::float8)")
     .eq("group_id", groupId)
     .eq("status", "PAID")
     .gte("due_date", `${year}-${String(month).padStart(2, "0")}-01`)
-    .lt("due_date", `${year}-${String(month === 12 ? 1 : month + 1).padStart(2, "0")}-01`);
+    .lt("due_date", `${nextYear}-${String(nextMonth).padStart(2, "0")}-01`);
 
   const totalExpense = (accounts ?? []).reduce((s, a) => s + Number(a.amount), 0);
 
