@@ -38,31 +38,26 @@ export default function LoginPage() {
     setError("");
     setLoading(true);
     try {
-      const supabase = getSupabase();
-      let email = identifier;
-
-      if (!identifier.includes("@")) {
-        const res = await fetch("/api/auth/lookup-email", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ username: identifier }),
+      if (identifier.includes("@")) {
+        const { data, error: authError } = await getSupabase().auth.signInWithPassword({
+          email: identifier,
+          password,
         });
-        const data = (await res.json()) as { email?: string; error?: string };
-        if (!res.ok || !data.email) {
-          setError(data.error ?? "Usuário não encontrado.");
+        if (authError || !data.user) {
+          setError(authError?.message ?? "Credenciais inválidas.");
           return;
         }
-        email = data.email;
-      }
-
-      const { data, error: authError } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-
-      if (authError || !data.user) {
-        setError(authError?.message ?? "Credenciais inválidas.");
-        return;
+      } else {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: identifier, password }),
+        });
+        if (!res.ok) {
+          const data = (await res.json()) as { error?: string };
+          setError(data.error ?? "Credenciais inválidas.");
+          return;
+        }
       }
 
       const profileRes = await fetch("/api/auth/profile");

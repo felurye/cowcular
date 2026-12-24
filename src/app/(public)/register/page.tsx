@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { IconPartyPopper } from "@/components/icons";
-import { getSupabase } from "@/lib/supabase";
 
 const inputStyle: React.CSSProperties = {
   border: "1px solid var(--line-strong)",
@@ -53,24 +52,15 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const supabase = getSupabase();
-      const { data, error: signUpError } = await supabase.auth.signUp({ email, password });
-
-      if (signUpError || !data.user) {
-        setError(signUpError?.message ?? "E-mail já em uso.");
-        return;
-      }
-
-      const profileRes = await fetch("/api/auth/register", {
+      const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ authId: data.user.id, username, name, email }),
+        body: JSON.stringify({ username, name, email, password }),
       });
 
-      const profileData = (await profileRes.json()) as { error?: string };
-      if (!profileRes.ok) {
-        await supabase.auth.admin?.deleteUser?.(data.user.id);
-        setError(profileData.error ?? "Erro ao criar perfil.");
+      if (!res.ok) {
+        const data = (await res.json()) as { error?: string };
+        setError(data.error ?? "Erro ao criar perfil.");
         return;
       }
 
