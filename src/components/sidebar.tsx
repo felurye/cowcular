@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import {
@@ -19,7 +19,6 @@ import { useGroupList } from "@/hooks/use-groups";
 import { useNotificationList } from "@/hooks/use-notifications";
 import { useTransferList } from "@/hooks/use-transfers";
 import { GroupTypeIcon } from "@/lib/group-icons";
-import { getSupabase } from "@/lib/supabase";
 import { useAuthStore } from "@/store/auth";
 
 function NavItem({
@@ -212,15 +211,8 @@ function useSidebarData() {
 
 export function Sidebar() {
   const pathname = usePathname();
-  const router = useRouter();
   const logout = useAuthStore((s) => s.logout);
   const { user, groups, pendingTransfers, unreadNotifications } = useSidebarData();
-
-  const handleLogout = async () => {
-    logout();
-    await getSupabase().auth.signOut();
-    router.push("/login");
-  };
 
   return (
     <aside
@@ -366,22 +358,24 @@ export function Sidebar() {
           <div style={{ fontWeight: 700, fontSize: 13.5, color: "var(--ink)" }}>{user?.name}</div>
           <div style={{ fontSize: 12, color: "var(--ink-faint)" }}>@{user?.username}</div>
         </Link>
-        <button
-          type="button"
-          onClick={handleLogout}
-          title="Sair"
-          aria-label="Sair"
-          style={{
-            background: "none",
-            border: "none",
-            color: "var(--ink-faint)",
-            display: "flex",
-            cursor: "pointer",
-            padding: 4,
-          }}
-        >
-          <IconLogOut size={17} />
-        </button>
+        {/* Navegação completa: também descarta os dados em cache da conta */}
+        <form action="/api/auth/logout" method="post" onSubmit={logout}>
+          <button
+            type="submit"
+            title="Sair"
+            aria-label="Sair"
+            style={{
+              background: "none",
+              border: "none",
+              color: "var(--ink-faint)",
+              display: "flex",
+              cursor: "pointer",
+              padding: 4,
+            }}
+          >
+            <IconLogOut size={17} />
+          </button>
+        </form>
       </div>
     </aside>
   );
